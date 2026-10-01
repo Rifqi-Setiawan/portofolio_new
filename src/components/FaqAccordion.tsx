@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { FAQS } from "@/data/portfolioData";
 import { Plus, Minus } from "lucide-react";
 
-export function FaqAccordion() {
+function FaqAccordionComponent() {
   const [openId, setOpenId] = useState<string | null>("faq-1");
 
   const toggle = (id: string) => {
@@ -49,3 +49,5 @@ export function FaqAccordion() {
     </div>
   );
 }
+
+export const FaqAccordion = React.memo(FaqAccordionComponent);

@@ -97,6 +97,7 @@ export default function HomePage() {
 
             <Link
               href="/project"
+              prefetch={true}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-secondary/80 hover:bg-secondary text-foreground border border-border font-medium text-sm transition-all group shrink-0 self-start md:self-end"
             >
               View All Projects
@@ -106,8 +107,8 @@ export default function HomePage() {
 
           {/* 2-column Grid of Project Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-            {FEATURED_PROJECTS.map((project) => (
-              <ProjectCard key={project.id} project={project} />
+            {FEATURED_PROJECTS.map((project, index) => (
+              <ProjectCard key={project.id} project={project} priority={index === 0} />
             ))}
           </div>
         </div>

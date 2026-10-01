@@ -18,7 +18,7 @@ export default function AboutPage() {
           {/* Left Column: Interactive 3D Holographic Profile Card */}
           <div className="w-full lg:w-1/3 flex justify-center lg:justify-end">
             <ProfileCard
-              avatarSrc="/avatar.jpg"
+              avatarSrc="/avatar.webp"
               name={PERSONAL_INFO.name}
               handle={PERSONAL_INFO.handle}
               role="Data & Software Engineer"
@@ -140,6 +140,10 @@ export default function AboutPage() {
                       alt="Telkom University"
                       src="/icons/exp/telkom_university.png"
                       className="w-full h-full object-contain"
+                      loading="lazy"
+                      decoding="async"
+                      width={80}
+                      height={80}
                     />
                   </div>
                 </div>
@@ -286,7 +290,7 @@ export default function AboutPage() {
           </div>
 
           <div className="lg:w-1/2 flex justify-center lg:justify-end">
-            <Link href="/project">
+            <Link href="/project" prefetch={true}>
               <button
                 type="button"
                 className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[var(--highlight)] text-black font-bold text-base shadow-xl hover:shadow-[0_0_25px_rgba(181,255,109,0.35)] hover:scale-105 active:scale-95 transition-all cursor-pointer"

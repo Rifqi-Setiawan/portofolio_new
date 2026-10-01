@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useMemo } from "react";
 import { motion } from "framer-motion";
 
 interface SplitTextProps {
@@ -13,19 +13,20 @@ interface SplitTextProps {
   textAlign?: "left" | "center" | "right";
 }
 
-export function SplitText({
+function SplitTextComponent({
   text,
   className = "",
   delay = 0.1,
-  stagger = 0.035,
-  duration = 0.6,
+  stagger = 0.03,
+  duration = 0.5,
   tag = "h1",
   textAlign = "center",
 }: SplitTextProps) {
-  const words = text.split(" ");
-  let charCounter = 0;
+  const words = useMemo(() => text.split(" "), [text]);
 
   const Tag = motion[tag] as any;
+
+  let globalCharIdx = 0;
 
   return (
     <Tag
@@ -42,34 +43,30 @@ export function SplitText({
         const chars = Array.from(word);
         return (
           <span
-            key={`word-${wordIndex}`}
-            className="split-parent overflow-hidden inline-block whitespace-nowrap"
-            style={{ willChange: "transform, opacity" }}
+            key={`w-${wordIndex}`}
+            className="overflow-hidden inline-block whitespace-nowrap"
           >
             {chars.map((char, charIdx) => {
-              const currentDelay = delay + charCounter * stagger;
-              charCounter += 1;
+              const currentDelay = delay + globalCharIdx * stagger;
+              globalCharIdx += 1;
 
               return (
                 <motion.span
-                  key={`char-${wordIndex}-${charIdx}`}
-                  className="split-char inline-block"
+                  key={`c-${wordIndex}-${charIdx}`}
+                  className="inline-block will-change-transform"
                   initial={{
-                    y: "115%",
+                    y: "100%",
                     opacity: 0,
-                    filter: "blur(8px)",
                   }}
                   animate={{
                     y: "0%",
                     opacity: 1,
-                    filter: "blur(0px)",
                   }}
                   transition={{
                     duration,
                     delay: currentDelay,
                     ease: [0.215, 0.61, 0.355, 1],
                   }}
-                  style={{ willChange: "transform, opacity" }}
                 >
                   {char}
                 </motion.span>
@@ -81,3 +78,5 @@ export function SplitText({
     </Tag>
   );
 }
+
+export const SplitText = React.memo(SplitTextComponent);

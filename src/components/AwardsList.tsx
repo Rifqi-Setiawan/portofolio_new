@@ -1,7 +1,7 @@
 import React from "react";
 import { AWARDS } from "@/data/portfolioData";
 
-export function AwardsList() {
+function AwardsListComponent() {
   return (
     <div className="flex flex-col divide-y divide-border">
       {AWARDS.map((item) => (
@@ -36,3 +36,5 @@ export function AwardsList() {
     </div>
   );
 }
+
+export const AwardsList = React.memo(AwardsListComponent);

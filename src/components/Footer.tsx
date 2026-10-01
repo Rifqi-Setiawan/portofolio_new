@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PERSONAL_INFO } from "@/data/portfolioData";
 import { ArrowUpRight } from "lucide-react";
 
-export function Footer() {
+function FooterComponent() {
   return (
     <footer
       data-nosnippet="true"
@@ -38,6 +38,7 @@ export function Footer() {
             {/* CTA Button */}
             <Link
               href="/contact"
+              prefetch={true}
               className="inline-flex items-center gap-3 px-8 md:px-12 py-4 md:py-6 rounded-full bg-[var(--highlight)] text-black font-semibold text-base sm:text-lg md:text-xl shadow-[0_0_20px_-5px_var(--highlight)] hover:shadow-[0_0_35px_-5px_var(--highlight)] hover:scale-105 active:scale-95 transition-all duration-300"
             >
               Start a Project
@@ -71,3 +72,5 @@ export function Footer() {
     </footer>
   );
 }
+
+export const Footer = React.memo(FooterComponent);

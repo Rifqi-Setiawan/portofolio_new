@@ -3,7 +3,7 @@
 import React from "react";
 import { EXPERIENCES } from "@/data/portfolioData";
 
-export function ExperienceTimeline() {
+function ExperienceTimelineComponent() {
   return (
     <div className="max-w-3xl mx-auto relative">
       {/* Continuous Subtle Gradient Spine Rail */}
@@ -34,6 +34,10 @@ export function ExperienceTimeline() {
                           alt={item.company}
                           src={item.logo}
                           className="w-full h-full object-contain"
+                          loading="lazy"
+                          decoding="async"
+                          width={48}
+                          height={48}
                         />
                       ) : (
                         <div className="w-full h-full bg-secondary rounded flex items-center justify-center text-xs font-bold text-muted-foreground">
@@ -74,3 +78,5 @@ export function ExperienceTimeline() {
     </div>
   );
 }
+
+export const ExperienceTimeline = React.memo(ExperienceTimelineComponent);

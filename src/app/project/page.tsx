@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useMemo, useCallback } from "react";
 import { motion } from "framer-motion";
 import { FEATURED_PROJECTS, TECH_STACK } from "@/data/portfolioData";
 import { SplitText } from "@/components/SplitText";
@@ -12,10 +12,15 @@ const CATEGORIES = ["All", ...Array.from(new Set(FEATURED_PROJECTS.map((p) => p.
 export default function ProjectsPage() {
   const [selectedCategory, setSelectedCategory] = useState("All");
 
-  const filteredProjects =
-    selectedCategory === "All"
+  const filteredProjects = useMemo(() => {
+    return selectedCategory === "All"
       ? FEATURED_PROJECTS
       : FEATURED_PROJECTS.filter((p) => p.category === selectedCategory);
+  }, [selectedCategory]);
+
+  const handleSelectCategory = useCallback((cat: string) => {
+    setSelectedCategory(cat);
+  }, []);
 
   return (
     <div className="w-full min-h-screen bg-black text-foreground pt-36 sm:pt-40 md:pt-44 pb-20">
@@ -23,9 +28,9 @@ export default function ProjectsPage() {
       <section className="container mx-auto px-6 flex flex-col items-center text-center">
         {/* Shiny Badge: ✦ PORTFOLIO */}
         <motion.div
-          initial={{ opacity: 0, y: -16, filter: "blur(6px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
+          initial={{ opacity: 0, y: -16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, ease: "easeOut" }}
           className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#b5ff6d]/30 bg-[#b5ff6d]/5 backdrop-blur-sm mb-6 select-none shadow-[0_0_15px_rgba(181,255,109,0.1)]"
         >
           <span className="text-base text-[#b5ff6d]">✦</span>
@@ -37,21 +42,21 @@ export default function ProjectsPage() {
           </span>
         </motion.div>
 
-        {/* Animated Headline with Character Split & Blur Reveal */}
+        {/* Animated Headline with Character Split Reveal */}
         <SplitText
           text="Selected Works"
           className="text-5xl sm:text-6xl md:text-7xl font-display font-medium text-white tracking-tight leading-[0.95] mb-6"
-          delay={0.12}
-          stagger={0.035}
-          duration={0.6}
+          delay={0.08}
+          stagger={0.025}
+          duration={0.45}
           textAlign="center"
         />
 
-        {/* Subtitle with Fade & Blur Reveal */}
+        {/* Subtitle with Fade Reveal */}
         <motion.p
-          initial={{ opacity: 0, y: 20, filter: "blur(6px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          transition={{ duration: 0.6, delay: 0.45, ease: "easeOut" }}
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.25, ease: "easeOut" }}
           className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto leading-relaxed px-4"
         >
           Explore a curated selection of my projects, showcasing technical expertise and creative solutions.
@@ -69,8 +74,8 @@ export default function ProjectsPage() {
           {CATEGORIES.map((cat) => (
             <button
               key={cat}
-              onClick={() => setSelectedCategory(cat)}
-              className={`px-5 py-2.5 rounded-full text-xs md:text-sm font-medium transition-all duration-300 border ${
+              onClick={() => handleSelectCategory(cat)}
+              className={`px-5 py-2.5 rounded-full text-xs md:text-sm font-medium transition-all duration-200 border ${
                 selectedCategory === cat
                   ? "bg-[#b5ff6d] text-black border-[#b5ff6d] shadow-[0_0_18px_rgba(181,255,109,0.35)] font-semibold"
                   : "bg-white/5 text-zinc-400 border-white/10 hover:text-white hover:bg-white/10"
@@ -85,13 +90,17 @@ export default function ProjectsPage() {
       {/* Projects Grid */}
       <section className="container mx-auto px-6 pb-28">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-14">
-          {filteredProjects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+          {filteredProjects.map((project, index) => (
+            <ProjectCard
+              key={project.id}
+              project={project}
+              priority={index === 0}
+            />
           ))}
         </div>
       </section>
 
-      {/* My Tech Stack Section (Exact 1:1 Parity with syfrsam.space/project) */}
+      {/* My Tech Stack Section */}
       <section className="container mx-auto px-6 pb-32">
         <div className="flex flex-col items-center text-center mb-12">
           <h2 className="text-4xl md:text-6xl font-display font-medium text-white tracking-tight">
@@ -102,17 +111,17 @@ export default function ProjectsPage() {
           </p>
         </div>
 
-        {/* Fluid Centered Flex-Wrap Tag Cloud matching syfrsam.space */}
+        {/* Fluid Centered Flex-Wrap Tag Cloud */}
         <div className="flex flex-wrap items-center justify-center gap-3 md:gap-4 max-w-5xl mx-auto">
           {TECH_STACK.map((tech) => (
             <div
               key={tech.name}
-              className="relative overflow-hidden cursor-pointer group bg-[#0c0c0c] border border-zinc-800 hover:border-zinc-700 transition-colors duration-300 shadow-sm rounded-xl"
+              className="relative overflow-hidden cursor-pointer group bg-[#0c0c0c] border border-zinc-800 hover:border-zinc-700 transition-colors duration-200 shadow-sm rounded-xl"
               style={{ width: "fit-content", height: "fit-content" }}
             >
               {/* Subtle 45deg Shimmer Overlay on Hover */}
               <div
-                className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                 style={{
                   backgroundImage:
                     "linear-gradient(-45deg, rgba(0, 0, 0, 0) 60%, rgba(255, 255, 255, 0.08) 70%, rgba(0, 0, 0, 0) 100%)",
@@ -122,11 +131,15 @@ export default function ProjectsPage() {
 
               <div className="relative z-20 h-full w-full">
                 <div className="flex items-center gap-3 px-4 py-2.5 sm:px-5 sm:py-3">
-                  <div className="w-5 h-5 relative flex items-center justify-center shrink-0 transition-all duration-300">
+                  <div className="w-5 h-5 relative flex items-center justify-center shrink-0">
                     <img
                       alt={tech.name}
-                      className="w-full h-full object-contain transition-all duration-300"
+                      className="w-full h-full object-contain"
                       src={tech.icon}
+                      loading="lazy"
+                      decoding="async"
+                      width={20}
+                      height={20}
                     />
                   </div>
                   <span className="text-sm font-medium font-satoshi text-zinc-300 group-hover:text-white transition-colors whitespace-nowrap">

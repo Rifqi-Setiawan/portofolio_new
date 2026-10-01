@@ -7,7 +7,7 @@ interface SectionHeaderProps {
   align?: "left" | "center";
 }
 
-export function SectionHeader({
+function SectionHeaderComponent({
   badge,
   title,
   subtitle,
@@ -52,3 +52,5 @@ export function SectionHeader({
     </div>
   );
 }
+
+export const SectionHeader = React.memo(SectionHeaderComponent);

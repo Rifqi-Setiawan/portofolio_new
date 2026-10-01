@@ -13,8 +13,8 @@ interface ProfileCardProps {
   status?: string;
 }
 
-export function ProfileCard({
-  avatarSrc = "/avatar.jpg",
+function ProfileCardComponent({
+  avatarSrc = "/avatar.webp",
   name = PERSONAL_INFO.name,
   handle = PERSONAL_INFO.handle,
   role = "Informatics Engineering",
@@ -150,6 +150,7 @@ export function ProfileCard({
             priority
             sizes="(max-width: 768px) 280px, 380px"
             className="object-cover object-top transition-transform duration-700"
+            decoding="async"
             style={{
               transform: coords.isHovered ? "scale(1.04)" : "scale(1)",
             }}
@@ -199,3 +200,5 @@ export function ProfileCard({
     </div>
   );
 }
+
+export const ProfileCard = React.memo(ProfileCardComponent);

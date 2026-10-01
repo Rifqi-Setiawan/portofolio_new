@@ -6,12 +6,14 @@ import { ArrowUpRight, FolderOpen } from "lucide-react";
 
 interface ProjectCardProps {
   project: ProjectItem;
+  priority?: boolean;
 }
 
-export function ProjectCard({ project }: ProjectCardProps) {
+function ProjectCardComponent({ project, priority = false }: ProjectCardProps) {
   return (
     <Link
       href={`/project/${project.slug}`}
+      prefetch={true}
       className="group flex flex-col gap-6 block"
     >
       {/* 1. Top Visual Frame with 3D Tilt, Hover Lift & Pop-Out Corner Arrow */}
@@ -28,7 +30,9 @@ export function ProjectCard({ project }: ProjectCardProps) {
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               className="object-cover object-center"
-              priority={project.featured}
+              priority={priority}
+              loading={priority ? undefined : "lazy"}
+              decoding="async"
             />
           </div>
         ) : (
@@ -45,7 +49,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           </div>
         )}
 
-        {/* Floating Round Black Pop-Out Arrow Button on Hover (Matching syfrsam.space) */}
+        {/* Floating Round Black Pop-Out Arrow Button on Hover */}
         <div className="absolute -bottom-5 -right-5 md:-bottom-7 md:-right-7 w-16 h-16 md:w-20 md:h-20 bg-black text-white rounded-full flex items-center justify-center shadow-2xl scale-0 group-hover:scale-100 transition-transform duration-300 origin-center z-20 hover:bg-[var(--highlight)] hover:text-black border border-white/10 cursor-pointer">
           <ArrowUpRight className="w-8 h-8 md:w-10 md:h-10 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </div>
@@ -89,3 +93,5 @@ export function ProjectCard({ project }: ProjectCardProps) {
     </Link>
   );
 }
+
+export const ProjectCard = React.memo(ProjectCardComponent);

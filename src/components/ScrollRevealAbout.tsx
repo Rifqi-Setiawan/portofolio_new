@@ -1,50 +1,19 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useMemo } from "react";
 import { PERSONAL_INFO } from "@/data/portfolioData";
+import { useScrollProgress } from "@/hooks/useScrollProgress";
 
-export function ScrollRevealAbout() {
+function ScrollRevealAboutComponent() {
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const [entryProgress, setEntryProgress] = useState(0);
-  const [exitProgress, setExitProgress] = useState(1);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const heading = headingRef.current;
-      if (!heading) return;
-
-      const rect = heading.getBoundingClientRect();
-      const windowHeight = window.innerHeight;
-
-      // Bottom threshold calibration:
-      // Active in the band between 96% and 68% of windowHeight (right near the bottom boundary of the window)
-      // When scrolling down, words fade in close to the bottom edge.
-      // When scrolling up, words fade out close to the bottom edge.
-      // Matches reference blueprint img_c5fb23263f60.jpg.
-      const entryStart = windowHeight * 0.96;
-      const entryEnd = windowHeight * 0.68;
-
-      let entry = (entryStart - rect.top) / (entryStart - entryEnd);
-      entry = Math.min(1, Math.max(0, entry));
-
-      // Exit trigger towards top: as heading scrolls off the top of the viewport
-      let exit = 1;
-      const exitStart = windowHeight * 0.20;
-      if (rect.bottom < exitStart) {
-        exit = Math.max(0, rect.bottom / exitStart);
-      }
-
-      setEntryProgress(entry);
-      setExitProgress(exit);
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const { entryProgress, exitProgress } = useScrollProgress(headingRef, {
+    entryStartRatio: 0.96,
+    entryEndRatio: 0.68,
+    exitStartRatio: 0.20,
+  });
 
   const fullText = `I'm ${PERSONAL_INFO.name}, dedicated to turning complex data into actionable insight and engineering ideas into scalable digital solutions.`;
-  const words = fullText.split(" ");
+  const words = useMemo(() => fullText.split(" "), [fullText]);
   const totalWords = words.length;
 
   return (
@@ -64,24 +33,22 @@ export function ScrollRevealAbout() {
           </div>
         </div>
 
-        {/* 2. Interactive Scroll Reveal / Blur Fade In & Fade Out Heading from word 0 */}
+        {/* 2. Interactive Scroll Reveal / Blur Fade In & Fade Out Heading */}
         <div className="max-w-4xl leading-tight">
           <h2
             ref={headingRef}
             className="my-5 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-medium text-foreground leading-[1.2] tracking-tight"
           >
             {words.map((word, i) => {
-              // Sequential stagger window for each word starting strictly at word 0 ("I'm")
-              const staggerStart = (i / totalWords) * 0.80;
-              const staggerEnd = staggerStart + 0.20;
+              const staggerStart = (i / totalWords) * 0.8;
+              const staggerEnd = staggerStart + 0.2;
               const wordEntry = Math.min(
                 1,
                 Math.max(0, (entryProgress - staggerStart) / (staggerEnd - staggerStart))
               );
 
-              // Progressive blur & opacity calculation during entry and exit
-              const baseOpacity = 0.10 + 0.90 * wordEntry;
-              const effectiveOpacity = baseOpacity * (0.10 + 0.90 * exitProgress);
+              const baseOpacity = 0.1 + 0.9 * wordEntry;
+              const effectiveOpacity = baseOpacity * (0.1 + 0.9 * exitProgress);
 
               const entryBlur = (1 - wordEntry) * 6;
               const exitBlur = (1 - exitProgress) * 6;
@@ -96,14 +63,14 @@ export function ScrollRevealAbout() {
               return (
                 <span
                   key={i}
-                  className={`inline-block word mr-2 sm:mr-3 transition-all duration-100 ${
+                  className={`inline-block word mr-2 sm:mr-3 transition-colors duration-150 ${
                     isHighlight && wordEntry > 0.5 && exitProgress > 0.5
                       ? "text-[var(--highlight)] drop-shadow-sm"
                       : "text-foreground"
                   }`}
                   style={{
                     opacity: effectiveOpacity,
-                    filter: `blur(${effectiveBlur}px)`,
+                    filter: `blur(${effectiveBlur.toFixed(1)}px)`,
                     willChange: "opacity, filter",
                   }}
                 >
@@ -118,7 +85,7 @@ export function ScrollRevealAbout() {
             className="max-w-2xl mx-auto text-muted-foreground text-sm sm:text-base md:text-lg leading-relaxed mt-6 transition-all duration-300"
             style={{
               opacity: Math.min(1, Math.max(0.12, entryProgress * exitProgress)),
-              filter: `blur(${Math.max(0, (1 - entryProgress * exitProgress) * 4)}px)`,
+              filter: `blur(${Math.max(0, (1 - entryProgress * exitProgress) * 4).toFixed(1)}px)`,
             }}
           >
             Informatics student at Telkom University and QA Automation Intern at PT XLSMART.
@@ -130,3 +97,5 @@ export function ScrollRevealAbout() {
     </section>
   );
 }
+
+export const ScrollRevealAbout = React.memo(ScrollRevealAboutComponent);

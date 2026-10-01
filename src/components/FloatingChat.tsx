@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { BotMessageSquare, X, Send } from "lucide-react";
 import { PERSONAL_INFO } from "@/data/portfolioData";
 
-export function FloatingChat() {
+function FloatingChatComponent() {
   const [isOpen, setIsOpen] = useState(false);
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState<Array<{ sender: "user" | "bot"; text: string }>>([
@@ -105,3 +105,5 @@ export function FloatingChat() {
     </div>
   );
 }
+
+export const FloatingChat = React.memo(FloatingChatComponent);
