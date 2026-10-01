@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { FloatingChat } from "@/components/FloatingChat";
 import { PERSONAL_INFO } from "@/data/portfolioData";
 
 export const metadata: Metadata = {
@@ -32,7 +31,6 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
-        <FloatingChat />
       </body>
     </html>
   );
