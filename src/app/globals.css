@@ -1,0 +1,89 @@
+@font-face {
+  font-family: 'clash';
+  src: url('/fonts/ClashDisplay_Variable.ttf') format('truetype');
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'satoshi';
+  src: url('/fonts/Satoshi_Variable.ttf') format('truetype');
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --card: #18181b;
+  --card-foreground: #fafafa;
+  --secondary: #18181b;
+  --secondary-foreground: #fafafa;
+  --muted: #27272a;
+  --muted-foreground: #a1a1aa;
+  --border: #27272a;
+  --highlight: #b5ff6d;
+  --highlight-foreground: #000000;
+  --radius: 0.5rem;
+}
+
+html, body {
+  background-color: #09090b !important;
+  color: #fafafa;
+  font-family: 'satoshi', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Form inputs baseline & Contact Me high-contrast white styling */
+.contact-input,
+input.bg-white,
+textarea.bg-white {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #d4d4d8 !important;
+}
+
+.contact-input:focus,
+input.bg-white:focus,
+textarea.bg-white:focus {
+  border-color: #b5ff6d !important;
+  box-shadow: 0 0 0 2px rgba(181, 255, 109, 0.4) !important;
+}
+
+.contact-input::placeholder,
+input.bg-white::placeholder,
+textarea.bg-white::placeholder {
+  color: #71717a !important;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'clash', sans-serif;
+}
+
+@keyframes shine {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+.animate-shine {
+  animation: shine 3s linear infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
