@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ProjectItem } from "@/data/portfolioData";
 import { ArrowLeft, ExternalLink, FolderOpen } from "lucide-react";
+import { ProjectImageCarousel } from "@/components/ProjectImageCarousel";
 
 interface ProjectDetailViewProps {
   project: ProjectItem;
@@ -90,36 +91,13 @@ export function ProjectDetailView({
             </div>
           </div>
 
-          {/* 4. Hero Visual Frame */}
-          <div
-            className="relative aspect-[16/12] w-full rounded-[2.5rem] overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 flex items-center justify-center p-8 md:p-14 group border border-border/40"
-            style={{ backgroundColor: project.accentBg }}
-          >
-            {project.image ? (
-              <div className="w-full h-full relative rounded-2xl overflow-hidden shadow-2xl shadow-black/20 border border-border/60 transition-transform duration-700 group-hover:scale-[1.02]">
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  fill
-                  priority
-                  sizes="(max-width: 1200px) 100vw, 896px"
-                  className="object-cover object-center"
-                />
-              </div>
-            ) : (
-              <div className="w-full h-full relative rounded-2xl overflow-hidden shadow-2xl shadow-black/20 bg-background/80 dark:bg-zinc-900/90 border border-border/60 flex flex-col items-center justify-center p-8 text-center transition-transform duration-700 group-hover:scale-[1.02]">
-                <div className="w-16 h-16 rounded-2xl bg-secondary flex items-center justify-center text-[var(--highlight)] mb-4 border border-border shadow-inner">
-                  <FolderOpen className="w-8 h-8" />
-                </div>
-                <span className="font-display font-medium text-xl sm:text-2xl text-foreground tracking-wide">
-                  {project.title}
-                </span>
-                <span className="text-xs text-muted-foreground uppercase tracking-widest mt-2">
-                  Project Showcase &amp; Architecture Preview
-                </span>
-              </div>
-            )}
-          </div>
+          {/* 4. Hero Visual Frame / Interactive Image Carousel */}
+          <ProjectImageCarousel
+            images={project.images}
+            fallbackImage={project.image}
+            title={project.title}
+            accentBg={project.accentBg}
+          />
 
           {/* 5. 3-Column Info Bar */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-6 rounded-2xl bg-secondary/20 dark:bg-[#0c0c0c]/40 backdrop-blur-xl shadow-sm text-left">

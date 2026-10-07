@@ -10,6 +10,7 @@ export interface ProjectItem {
   featured: boolean;
   accentBg: string;
   image?: string;
+  images?: string[];
   caseStudy?: {
     en: string[];
     id: string[];
@@ -108,6 +109,12 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     featured: true,
     accentBg: "rgb(245, 248, 253)",
     image: "/projects/wellmom_ecosystem_mockup.webp",
+    images: [
+      "/projects/wellmom_ecosystem_mockup.webp",
+      "/projects/wellmom_laptop_mockup.webp",
+      "/projects/wellmom_real_dashboard.webp",
+      "/projects/wellmom_real_patients.webp",
+    ],
     caseStudy: {
       en: [
         "Architected an end-to-end maternal health screening platform connecting wearable vital-sign hardware with a cross-platform mobile app and hospital dashboard.",
