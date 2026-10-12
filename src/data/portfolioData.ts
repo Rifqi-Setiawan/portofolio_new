@@ -108,7 +108,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     category: "Data Engineering & Lakehouse",
     description: "An end-to-end Medallion lakehouse and salary intelligence platform ingesting, standardizing, and modeling Indonesia tech hiring telemetry across 5 job portals (LinkedIn, Glints, Jobstreet, Indeed, Kalibrr) with DuckDB Star Schema, dbt-duckdb, 5-layer automated quality gates, and blue/green zero-downtime publishing.",
     technologies: ["DuckDB", "dbt", "Python", "FastAPI", "Next.js 15", "Docker"],
-    featured: true,
+    featured: false,
     accentBg: "rgb(241, 245, 249)",
     image: "/projects/techhiring_mockup.webp",
     images: [

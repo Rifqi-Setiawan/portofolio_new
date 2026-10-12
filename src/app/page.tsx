@@ -107,7 +107,7 @@ export default function HomePage() {
 
           {/* 2-column Grid of Project Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-            {FEATURED_PROJECTS.map((project, index) => (
+            {FEATURED_PROJECTS.filter((p) => p.featured).map((project, index) => (
               <ProjectCard key={project.id} project={project} priority={index === 0} />
             ))}
           </div>
