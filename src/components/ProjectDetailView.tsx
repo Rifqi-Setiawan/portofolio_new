@@ -281,6 +281,40 @@ export function ProjectDetailView({
             </div>
           )}
 
+          {/* 6d. Medallion Lakehouse & Data Pipeline Architecture (Food Lakehouse) */}
+          {project.slug === "national-food-inflation-lakehouse" && (
+            <div className="space-y-6 text-left max-w-3xl mx-auto pt-4">
+              <div className="border-b border-border/80 pb-4">
+                <h2 className="text-2xl md:text-3xl font-display font-medium text-foreground tracking-tight flex items-center gap-2">
+                  <div className="w-1.5 h-6 bg-[var(--highlight)] rounded-full" />
+                  {lang === "EN" ? "Medallion Lakehouse & Pipeline Architecture" : "Arsitektur Medallion Lakehouse & Pipeline Data"}
+                </h2>
+              </div>
+
+              <p className="text-foreground/80 font-sans text-sm md:text-base leading-relaxed font-light">
+                {lang === "EN"
+                  ? "Production-grade Medallion Lakehouse architecture ingesting 418 daily commodity spot prices across 38 Indonesian provinces from PIHPS Bank Indonesia and market telemetry, featuring DuckDB embedded columnar OLAP engine, dbt-core dimensional star schema modeling, 5-layer automated quality gates (55 assertions), SCD Type 2 price evolution, and hybrid Snowflake Cloud DW sync with sub-30ms FastAPI serving."
+                  : "Arsitektur Medallion Lakehouse tingkat produksi yang mengalirkan 418 harga spot komoditas harian di 38 provinsi dari PIHPS Bank Indonesia dan telemetri pasar, dilengkapi engine analitis DuckDB, pemodelan skema bintang dbt-core, 5-layer data quality gates otomatis (55 asersi), pelacakan riwayat SCD Type 2, dan sinkronisasi Snowflake Cloud DW dengan latensi serving FastAPI sub-30ms."}
+              </p>
+
+              <div className="space-y-4">
+                <div className="relative rounded-2xl overflow-hidden border border-border/80 shadow-2xl bg-white group">
+                  <div className="px-4 py-2 bg-slate-100 border-b border-slate-200 text-xs font-mono text-slate-700">
+                    <span className="font-bold">End-to-End Lakehouse Pipeline (Bronze ZSTD → Silver SCD2 → dbt Gold Star Schema → 5-Layer QA → Snowflake & FastAPI)</span>
+                  </div>
+                  <Image
+                    src="/projects/food_inflation_data_engineering_pipeline.png"
+                    alt="National Food Inflation Lakehouse Medallion Pipeline Architecture"
+                    width={1920}
+                    height={1080}
+                    className="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.01]"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* 7. More Works (Previous & Next Project Navigation Cards) */}
           <div className="border-t border-border/80 pt-16 mt-16 max-w-3xl mx-auto space-y-8">
             <h3 className="text-xl md:text-2xl font-display font-medium text-center text-foreground tracking-tight">

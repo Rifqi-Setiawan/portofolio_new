@@ -1,0 +1,370 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" style="background:#ffffff;">
+  <defs>
+    <!-- Arrow Markers -->
+    <marker id="deArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="deArrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669" />
+    </marker>
+    <marker id="deArrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706" />
+    </marker>
+
+    <!-- Gradients -->
+    <linearGradient id="bronzeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b45309" />
+      <stop offset="100%" stop-color="#78350f" />
+    </linearGradient>
+
+    <linearGradient id="silverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#64748b" />
+      <stop offset="100%" stop-color="#334155" />
+    </linearGradient>
+
+    <linearGradient id="fastapiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+
+    <linearGradient id="duckdbGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.07" />
+    </filter>
+  </defs>
+
+  <style>
+    .title-main { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif; font-weight: 700; font-size: 26px; fill: #0f172a; letter-spacing: -0.4px; }
+    .title-sub { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif; font-weight: 400; font-size: 14px; fill: #64748b; }
+    .tier-header { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.5px; text-transform: uppercase; }
+    .metric-badge { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; }
+    .conn-label { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif; font-weight: 600; font-size: 11px; fill: #0284c7; }
+    .flow-line { fill: none; stroke: #0284c7; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .flow-line-dashed { fill: none; stroke: #0284c7; stroke-width: 1.8; stroke-dasharray: 6,6; stroke-linecap: round; stroke-linejoin: round; }
+    .flow-line-emerald { fill: none; stroke: #059669; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+
+  <!-- ================= TOP HEADER ================= -->
+  <g transform="translate(80, 50)">
+    <text x="0" y="0" class="title-main">National Food Inflation &amp; Supply Chain Lakehouse — Data Engineering Architecture</text>
+    <text x="0" y="24" class="title-sub">End-to-End Medallion Lakehouse: PIHPS Bank Indonesia Telemetry, DuckDB OLAP Engine, dbt Star Schema, 5-Layer Quality Gates &amp; Sub-30ms Serving</text>
+  </g>
+
+  <!-- ================= TIER 1: SOURCES & INGESTION (LEFT) ================= -->
+  <g transform="translate(60, 140)">
+    <rect x="0" y="0" width="230" height="780" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+    <text x="24" y="36" class="tier-header" fill="#475569">1. SOURCES &amp; TELEMETRY</text>
+
+    <!-- Source 1: PIHPS Bank Indonesia -->
+    <g transform="translate(20, 60)">
+      <rect x="0" y="0" width="190" height="95" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#softShadow)" />
+      <circle cx="28" cy="28" r="14" fill="#0284c7" />
+      <text x="28" y="34" font-family="sans-serif" font-weight="700" font-size="13" fill="#ffffff" text-anchor="middle">BI</text>
+      <text x="50" y="26" font-family="Segoe UI, sans-serif" font-weight="700" font-size="13" fill="#0f172a">PIHPS Bank Indonesia</text>
+      <text x="50" y="42" font-family="Segoe UI, sans-serif" font-size="11" fill="#64748b">Harga Pangan Nasional</text>
+      <line x1="12" y1="58" x2="178" y2="58" stroke="#f1f5f9" />
+      <text x="12" y="76" class="metric-badge" fill="#0284c7">418 Daily Observables</text>
+      <text x="12" y="90" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#64748b">38 Provinces x 10 Staples</text>
+    </g>
+
+    <!-- Source 2: BPS Inflation & UMR -->
+    <g transform="translate(20, 175)">
+      <rect x="0" y="0" width="190" height="95" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#softShadow)" />
+      <circle cx="28" cy="28" r="14" fill="#059669" />
+      <text x="28" y="34" font-family="sans-serif" font-weight="700" font-size="12" fill="#ffffff" text-anchor="middle">BPS</text>
+      <text x="50" y="26" font-family="Segoe UI, sans-serif" font-weight="700" font-size="13" fill="#0f172a">BPS Statistics</text>
+      <text x="50" y="42" font-family="Segoe UI, sans-serif" font-size="11" fill="#64748b">CPI &amp; Provincial UMR</text>
+      <line x1="12" y1="58" x2="178" y2="58" stroke="#f1f5f9" />
+      <text x="12" y="76" class="metric-badge" fill="#059669">Baseline CPI Index</text>
+      <text x="12" y="90" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#64748b">Official Monthly Anchor</text>
+    </g>
+
+    <!-- Source 3: E-Groceries & Wet Markets -->
+    <g transform="translate(20, 290)">
+      <rect x="0" y="0" width="190" height="95" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#softShadow)" />
+      <circle cx="28" cy="28" r="14" fill="#d97706" />
+      <text x="28" y="34" font-family="sans-serif" font-weight="700" font-size="13" fill="#ffffff" text-anchor="middle">Mkt</text>
+      <text x="50" y="26" font-family="Segoe UI, sans-serif" font-weight="700" font-size="13" fill="#0f172a">Wet &amp; Retail Markets</text>
+      <text x="50" y="42" font-family="Segoe UI, sans-serif" font-size="11" fill="#64748b">Pasar Tradisional &amp; Modern</text>
+      <line x1="12" y1="58" x2="178" y2="58" stroke="#f1f5f9" />
+      <text x="12" y="76" class="metric-badge" fill="#d97706">Micro Spot Feeds</text>
+      <text x="12" y="90" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#64748b">Granular Price Outlets</text>
+    </g>
+
+    <!-- Harvester Resilience Box -->
+    <g transform="translate(20, 405)">
+      <rect x="0" y="0" width="190" height="355" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1" />
+      <text x="12" y="24" font-family="Segoe UI, sans-serif" font-weight="700" font-size="11" fill="#1e40af">INGESTION RESILIENCE:</text>
+      <text x="12" y="48" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#1e3a8a">• curl_cffi Browser Stealth</text>
+      <text x="12" y="66" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#1e3a8a">• TLS Fingerprint Emulation</text>
+      <text x="12" y="84" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#1e3a8a">• Exponential Jitter Retry</text>
+      <text x="12" y="102" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#1e3a8a">• Circuit Breaker Protection</text>
+      <text x="12" y="120" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#1e3a8a">• Dead-Letter Queue (DLQ)</text>
+      
+      <line x1="12" y1="135" x2="178" y2="135" stroke="#bfdbfe" />
+      <text x="12" y="155" font-family="Segoe UI, sans-serif" font-weight="700" font-size="11" fill="#1e40af">ORCHESTRATION:</text>
+      <text x="12" y="175" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#1e3a8a">• Linux Systemd Timers</text>
+      <text x="12" y="193" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#1e3a8a">• Daily 06:00 WIB Cron</text>
+      <text x="12" y="211" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#1e3a8a">• Automated Health Beats</text>
+      <text x="12" y="229" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#1e3a8a">• Non-blocking Backfills</text>
+
+      <rect x="12" y="248" width="166" height="92" rx="6" fill="#ffffff" stroke="#cbd5e1" />
+      <text x="20" y="268" class="metric-badge" fill="#0f172a">LATENCY ADVANTAGE:</text>
+      <text x="20" y="288" class="metric-badge" fill="#0284c7">3 Weeks Ahead of BPS</text>
+      <text x="20" y="306" font-family="Segoe UI, sans-serif" font-size="10" fill="#64748b">Bypasses monthly lag</text>
+      <text x="20" y="324" font-family="Segoe UI, sans-serif" font-size="10" fill="#059669">Daily Nowcasting Signal</text>
+    </g>
+  </g>
+
+  <!-- ================= TIER 2: BRONZE & SILVER MEDALLION ================= -->
+  <g transform="translate(330, 140)">
+    <rect x="0" y="0" width="360" height="780" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+    <text x="24" y="36" class="tier-header" fill="#475569">2. BRONZE &amp; SILVER MEDALLION</text>
+
+    <!-- Bronze Box -->
+    <g transform="translate(20, 60)">
+      <rect x="0" y="0" width="320" height="220" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#softShadow)" />
+      <rect x="16" y="14" width="28" height="28" rx="6" fill="url(#bronzeGrad)" />
+      <text x="30" y="33" font-family="sans-serif" font-weight="700" font-size="13" fill="#ffffff" text-anchor="middle">B</text>
+      <text x="52" y="26" font-family="Segoe UI, sans-serif" font-weight="700" font-size="13" fill="#92400e">BRONZE LAYER (Raw Ingestion)</text>
+      <text x="52" y="42" font-family="Segoe UI, sans-serif" font-size="11" fill="#64748b">ZSTD Compressed Parquet Vault</text>
+      
+      <line x1="16" y1="56" x2="304" y2="56" stroke="#f1f5f9" />
+      <text x="16" y="78" font-family="Segoe UI, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="600">Storage Partitioning:</tspan> data/bronze/commodity/YYYY/MM/</text>
+      <text x="16" y="98" font-family="Segoe UI, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="600">Append-Only Vault:</tspan> Immutable raw payloads</text>
+      <text x="16" y="118" font-family="Segoe UI, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="600">Cryptographic Hashes:</tspan> SHA-256 batch validation</text>
+      <text x="16" y="138" font-family="Segoe UI, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="600">Batch Ingest Envelope:</tspan> run_id, timestamp, egress_ip</text>
+      
+      <rect x="16" y="155" width="288" height="52" rx="6" fill="#fef3c7" stroke="#fde68a" />
+      <text x="26" y="176" class="metric-badge" fill="#92400e">Daily Harvest: 418 records / batch</text>
+      <text x="26" y="194" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#78350f">High-compression ZSTD preserves multi-year history</text>
+    </g>
+
+    <!-- Silver Box -->
+    <g transform="translate(20, 310)">
+      <rect x="0" y="0" width="320" height="450" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#softShadow)" />
+      <rect x="16" y="14" width="28" height="28" rx="6" fill="url(#silverGrad)" />
+      <text x="30" y="33" font-family="sans-serif" font-weight="700" font-size="13" fill="#ffffff" text-anchor="middle">S</text>
+      <text x="52" y="26" font-family="Segoe UI, sans-serif" font-weight="700" font-size="13" fill="#334155">SILVER LAYER (Conformed &amp; SCD2)</text>
+      <text x="52" y="42" font-family="Segoe UI, sans-serif" font-size="11" fill="#64748b">Cleaned, Imputed &amp; Historical Tracking</text>
+      
+      <line x1="16" y1="56" x2="304" y2="56" stroke="#f1f5f9" />
+      <text x="16" y="78" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#334155">• <tspan font-weight="600">SCD Type 2 Price Tracking:</tspan></text>
+      <text x="26" y="98" font-family="Segoe UI, sans-serif" font-size="11" fill="#64748b">Historical price changes with effective dates</text>
+      
+      <text x="16" y="122" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#334155">• <tspan font-weight="600">Regional Standardization:</tspan></text>
+      <text x="26" y="142" font-family="Segoe UI, sans-serif" font-size="11" fill="#64748b">Harmonized 38 provinces including 4 new Papua</text>
+      <text x="26" y="158" font-family="Segoe UI, sans-serif" font-size="11" fill="#64748b">ISO-3166-2:ID administrative code mappings</text>
+
+      <text x="16" y="184" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#334155">• <tspan font-weight="600">Anomaly Quarantine System (DLQ):</tspan></text>
+      <text x="26" y="204" font-family="Segoe UI, sans-serif" font-size="11" fill="#64748b">Outlier spikes (&gt;30% day-over-day) isolated</text>
+
+      <text x="16" y="230" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#334155">• <tspan font-weight="600">Gap Imputation &amp; Interpolation:</tspan></text>
+      <text x="26" y="250" font-family="Segoe UI, sans-serif" font-size="11" fill="#64748b">Holiday and non-trading days forward-filled</text>
+
+      <rect x="16" y="280" width="288" height="150" rx="6" fill="#f8fafc" stroke="#e2e8f0" />
+      <text x="26" y="304" class="metric-badge" fill="#0f172a">silver_commodity_prices: 835+ records</text>
+      <text x="26" y="326" class="metric-badge" fill="#0f172a">dim_provinces: 38 unified jurisdictions</text>
+      <text x="26" y="348" class="metric-badge" fill="#0f172a">dim_commodities: 10 strategic staples</text>
+      <text x="26" y="370" class="metric-badge" fill="#0f172a">dim_market_types: Traditional &amp; Modern</text>
+      <text x="26" y="394" class="metric-badge" fill="#059669">✓ 0 Bad Data Leaks to Production</text>
+      <text x="26" y="414" class="metric-badge" fill="#0284c7">✓ Fully Reproducible Lineage</text>
+    </g>
+  </g>
+
+  <!-- ================= TIER 3: DUCKDB, DBT & QUALITY GATES ================= -->
+  <g transform="translate(730, 140)">
+    <rect x="0" y="0" width="370" height="780" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+    <text x="24" y="36" class="tier-header" fill="#475569">3. DUCKDB, DBT &amp; QUALITY GATES</text>
+
+    <!-- Gold Box -->
+    <g transform="translate(20, 60)">
+      <rect x="0" y="0" width="330" height="230" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#softShadow)" />
+      
+      <rect x="16" y="14" width="65" height="24" rx="4" fill="#ff694b" />
+      <text x="48" y="30" font-family="Segoe UI, sans-serif" font-weight="700" font-size="11" fill="#ffffff" text-anchor="middle">dbt Core</text>
+      
+      <rect x="88" y="14" width="80" height="24" rx="4" fill="#fff000" stroke="#ca8a04" />
+      <text x="128" y="30" font-family="Segoe UI, sans-serif" font-weight="800" font-size="11" fill="#713f12" text-anchor="middle">DuckDB OLAP</text>
+      
+      <text x="16" y="58" font-family="Segoe UI, sans-serif" font-weight="700" font-size="13" fill="#0f172a">Dimensional Star Schema (Gold)</text>
+      <line x1="16" y1="68" x2="314" y2="68" stroke="#f1f5f9" />
+
+      <text x="16" y="88" font-family="Segoe UI, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="600">fct_daily_commodity_prices:</tspan> Price facts</text>
+      <text x="16" y="108" font-family="Segoe UI, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="600">fct_inflation_nowcast_daily:</tspan> Early signals</text>
+      <text x="16" y="128" font-family="Segoe UI, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="600">dim_regions &amp; dim_commodities:</tspan> Conformed</text>
+      <text x="16" y="148" font-family="Segoe UI, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="600">dim_date:</tspan> Calendar, holidays &amp; trading days</text>
+      
+      <rect x="16" y="165" width="298" height="52" rx="6" fill="#f0fdf4" stroke="#bbf7d0" />
+      <text x="26" y="186" class="metric-badge" fill="#166534">mart_regional_price_disparity (RPDI)</text>
+      <text x="26" y="204" class="metric-badge" fill="#166534">mart_umr_purchasing_power_parity (38)</text>
+    </g>
+
+    <!-- 5-Layer Quality Gate Box -->
+    <g transform="translate(20, 310)">
+      <rect x="0" y="0" width="330" height="450" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.8" filter="url(#softShadow)" />
+      <rect x="16" y="14" width="32" height="26" rx="5" fill="#059669" />
+      <text x="32" y="32" font-family="sans-serif" font-weight="700" font-size="12" fill="#ffffff" text-anchor="middle">QA</text>
+      <text x="56" y="26" font-family="Segoe UI, sans-serif" font-weight="700" font-size="13" fill="#065f46">5-LAYER DATA QUALITY GATES</text>
+      <text x="56" y="42" font-family="Segoe UI, sans-serif" font-size="11" fill="#64748b">Automated Pre-Publication Guardrails</text>
+      <line x1="16" y1="56" x2="314" y2="56" stroke="#f1f5f9" />
+
+      <rect x="16" y="68" width="298" height="60" rx="6" fill="#f8fafc" stroke="#e2e8f0" />
+      <text x="26" y="88" font-family="Segoe UI, sans-serif" font-weight="700" font-size="11" fill="#0f172a">L1: SCHEMA CONFORMANCE</text>
+      <text x="26" y="106" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#64748b">Mandatory columns, strict types, schema hashes</text>
+
+      <rect x="16" y="138" width="298" height="60" rx="6" fill="#f8fafc" stroke="#e2e8f0" />
+      <text x="26" y="158" font-family="Segoe UI, sans-serif" font-weight="700" font-size="11" fill="#0f172a">L2: NULLABILITY &amp; UNIQUENESS</text>
+      <text x="26" y="176" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#64748b">Zero nulls on PK (date + province + commodity)</text>
+
+      <rect x="16" y="208" width="298" height="60" rx="6" fill="#f8fafc" stroke="#e2e8f0" />
+      <text x="26" y="228" font-family="Segoe UI, sans-serif" font-weight="700" font-size="11" fill="#0f172a">L3: ACCEPTED RANGE BOUNDS</text>
+      <text x="26" y="246" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#64748b">Beras: Rp 8k-35k/kg | Cabai: Rp 15k-250k/kg</text>
+
+      <rect x="16" y="278" width="298" height="60" rx="6" fill="#f8fafc" stroke="#e2e8f0" />
+      <text x="26" y="298" font-family="Segoe UI, sans-serif" font-weight="700" font-size="11" fill="#0f172a">L4: REFERENTIAL INTEGRITY</text>
+      <text x="26" y="316" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#64748b">Foreign key constraints across facts &amp; dimensions</text>
+
+      <rect x="16" y="348" width="298" height="90" rx="6" fill="#f0fdf4" stroke="#86efac" />
+      <text x="26" y="370" font-family="Segoe UI, sans-serif" font-weight="700" font-size="11" fill="#15803d">L5: CONTINUITY &amp; VOLATILITY</text>
+      <text x="26" y="390" class="metric-badge" fill="#166534">55/55 Tests Passing • 0 Mock Contamination</text>
+      <text x="26" y="408" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#15803d">Z-score anomaly bounds prevent market noise</text>
+      <text x="26" y="424" font-family="Segoe UI, sans-serif" font-size="10" fill="#166534">Automated CI/CD gate halts corrupt data</text>
+    </g>
+  </g>
+
+  <!-- ================= TIER 4: SERVING & CLOUD ANALYTICS ================= -->
+  <g transform="translate(1140, 140)">
+    <rect x="0" y="0" width="720" height="780" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+    <text x="24" y="36" class="tier-header" fill="#475569">4. SERVING &amp; DECISION INTELLIGENCE</text>
+
+    <!-- Cloud Sync & Enterprise DW Box -->
+    <g transform="translate(20, 60)">
+      <rect x="0" y="0" width="680" height="230" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#softShadow)" />
+      
+      <rect x="16" y="14" width="30" height="26" rx="5" fill="#0284c7" />
+      <text x="31" y="32" font-family="sans-serif" font-weight="700" font-size="12" fill="#ffffff" text-anchor="middle">DW</text>
+      <text x="56" y="26" font-family="Segoe UI, sans-serif" font-weight="700" font-size="13" fill="#0f172a">SNOWFLAKE ENTERPRISE CLOUD SYNC &amp; POWER BI ASSETS</text>
+      <text x="56" y="42" font-family="Segoe UI, sans-serif" font-size="11" fill="#64748b">Hybrid Lakehouse: DuckDB Embedded OLAP + Snowflake Cloud Data Warehouse</text>
+      <line x1="16" y1="56" x2="664" y2="56" stroke="#f1f5f9" />
+
+      <!-- Snowflake Cloud Sync -->
+      <g transform="translate(20, 70)">
+        <rect x="0" y="0" width="295" height="95" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1" />
+        <text x="16" y="24" font-family="Segoe UI, sans-serif" font-weight="700" font-size="12" fill="#1e40af">1. Snowflake Cloud DW Sync</text>
+        <text x="16" y="42" class="metric-badge" fill="#1e3a8a">FOOD_INFLATION_LAKEHOUSE.GOLD</text>
+        <text x="16" y="62" font-family="Segoe UI, sans-serif" font-size="11" fill="#3b82f6">• External Stage Parquet Sync</text>
+        <text x="16" y="80" font-family="Segoe UI, sans-serif" font-size="11" fill="#059669">• Account: OLZKRKR-WM24562</text>
+      </g>
+
+      <!-- Power BI PBIP -->
+      <g transform="translate(365, 70)">
+        <rect x="0" y="0" width="295" height="95" rx="8" fill="#fef3c7" stroke="#fde68a" stroke-width="1.2" />
+        <text x="16" y="24" font-family="Segoe UI, sans-serif" font-weight="700" font-size="12" fill="#92400e">2. Power BI Developer Project (.pbip)</text>
+        <text x="16" y="42" class="metric-badge" fill="#78350f">TMDL Model + 7 DAX Measures</text>
+        <text x="16" y="62" font-family="Segoe UI, sans-serif" font-size="11" fill="#b45309">• RPDI Disparity Index &amp; Z-Score</text>
+        <text x="16" y="80" font-family="Segoe UI, sans-serif" font-size="11" fill="#b45309">• UMR Purchasing Power Parity</text>
+      </g>
+
+      <!-- Sync Status -->
+      <rect x="20" y="175" width="640" height="42" rx="6" fill="#f8fafc" stroke="#e2e8f0" />
+      <text x="32" y="196" class="metric-badge" fill="#0284c7">Status: Active Synchronized | Parquet ZSTD External Tables | Sub-minute Cloud Ingestion</text>
+    </g>
+
+    <!-- Serving Layer Box -->
+    <g transform="translate(20, 310)">
+      <rect x="0" y="0" width="680" height="450" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#softShadow)" />
+      
+      <rect x="16" y="14" width="30" height="26" rx="5" fill="#059669" />
+      <text x="31" y="32" font-family="sans-serif" font-weight="700" font-size="12" fill="#ffffff" text-anchor="middle">API</text>
+      <text x="56" y="26" font-family="Segoe UI, sans-serif" font-weight="700" font-size="13" fill="#0f172a">PRODUCTION SERVING &amp; DECISION DASHBOARD</text>
+      <text x="56" y="42" font-family="Segoe UI, sans-serif" font-size="11" fill="#64748b">FastAPI Read-Only OLAP Engine &amp; Next.js Interactive Dashboard</text>
+      <line x1="16" y1="56" x2="664" y2="56" stroke="#f1f5f9" />
+
+      <!-- FastAPI Engine -->
+      <g transform="translate(20, 75)">
+        <rect x="0" y="0" width="305" height="185" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+        <rect x="14" y="14" width="36" height="36" rx="8" fill="url(#fastapiGrad)" />
+        <text x="32" y="38" font-family="sans-serif" font-weight="800" font-size="16" fill="#ffffff" text-anchor="middle">⚡</text>
+        <text x="60" y="28" font-family="Segoe UI, sans-serif" font-weight="700" font-size="13" fill="#0f172a">FastAPI OLAP Microservice</text>
+        <text x="60" y="44" font-family="Segoe UI, sans-serif" font-size="11" fill="#64748b">Port 8097 (Read-Only Pool)</text>
+        
+        <text x="14" y="74" font-family="Segoe UI, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="600">Strict Read-Only Connection Pool:</tspan></text>
+        <text x="24" y="92" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#64748b">duckdb.connect(..., read_only=True)</text>
+        <text x="14" y="114" font-family="Segoe UI, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="600">Sub-30ms Latency:</tspan> P99 &lt; 28ms</text>
+        <text x="14" y="134" font-family="Segoe UI, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="600">Pydantic V2 Serialization:</tspan> Fast validation</text>
+        <text x="14" y="154" font-family="Segoe UI, sans-serif" font-size="11" fill="#334155">• Non-blocking parallel analytical queries</text>
+        <text x="14" y="172" font-family="Segoe UI, sans-serif" font-size="11" fill="#059669">• Microservice uptime: 100% active</text>
+      </g>
+
+      <!-- Next.js Dashboard -->
+      <g transform="translate(345, 75)">
+        <rect x="0" y="0" width="315" height="185" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+        <circle cx="32" cy="32" r="18" fill="#0f172a" />
+        <text x="32" y="38" font-family="sans-serif" font-weight="800" font-size="16" fill="#ffffff" text-anchor="middle">N</text>
+        <text x="60" y="28" font-family="Segoe UI, sans-serif" font-weight="700" font-size="13" fill="#0f172a">Interactive Web Dashboard</text>
+        <text x="60" y="44" font-family="Segoe UI, sans-serif" font-size="11" fill="#64748b">https://food.rifqisetiawan.my.id</text>
+
+        <text x="14" y="74" font-family="Segoe UI, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="600">38 Provinces Choropleth Heatmap:</tspan></text>
+        <text x="24" y="92" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#64748b">Interactive SVG island filtering &amp; zoom</text>
+        <text x="14" y="114" font-family="Segoe UI, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="600">40 Early Warning Alerts Feed:</tspan></text>
+        <text x="24" y="132" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#64748b">Real-time supply bottleneck alerts</text>
+        <text x="14" y="154" font-family="Segoe UI, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="600">UMR Purchasing Power Simulator:</tspan></text>
+        <text x="24" y="172" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#64748b">Monthly basket food deficit calculation</text>
+      </g>
+
+      <!-- Production Verification Metrics -->
+      <g transform="translate(20, 275)">
+        <rect x="0" y="0" width="640" height="155" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1" />
+        <text x="20" y="26" font-family="Segoe UI, sans-serif" font-weight="700" font-size="12" fill="#15803d">PRODUCTION VERIFICATION &amp; RELIABILITY CONTRACT</text>
+        
+        <g transform="translate(20, 42)">
+          <rect x="0" y="0" width="185" height="52" rx="6" fill="#ffffff" stroke="#bbf7d0" />
+          <text x="12" y="22" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#64748b">End-to-End Test Suite</text>
+          <text x="12" y="42" class="metric-badge" fill="#15803d">33/33 Pytest Pass (100%)</text>
+        </g>
+
+        <g transform="translate(225, 42)">
+          <rect x="0" y="0" width="185" height="52" rx="6" fill="#ffffff" stroke="#bbf7d0" />
+          <text x="12" y="22" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#64748b">Lakehouse OLAP Query</text>
+          <text x="12" y="42" class="metric-badge" fill="#15803d">P99 &lt; 28ms Latency</text>
+        </g>
+
+        <g transform="translate(430, 42)">
+          <rect x="0" y="0" width="190" height="52" rx="6" fill="#ffffff" stroke="#bbf7d0" />
+          <text x="12" y="22" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#64748b">Data Contamination</text>
+          <text x="12" y="42" class="metric-badge" fill="#15803d">0 Outlier Mock Leaks</text>
+        </g>
+
+        <text x="20" y="118" font-family="Segoe UI, sans-serif" font-size="11" fill="#166534">Architecture Highlights: Medallion DuckDB Lakehouse • SCD Type 2 History • 5-Layer QA • Snowflake Cloud DW • FastAPI</text>
+        <text x="20" y="136" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#15803d">Live URLs: https://food.rifqisetiawan.my.id | API: http://127.0.0.1:8097/docs</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ================= CONNECTING FLOW ARROWS ================= -->
+  <!-- 1. Sources to Bronze -->
+  <path d="M 270 215 L 348 215" class="flow-line" marker-end="url(#deArrow)" />
+  <path d="M 270 330 L 310 330 L 310 240 L 348 240" class="flow-line" marker-end="url(#deArrow)" />
+  <path d="M 270 445 L 310 445 L 310 260 L 348 260" class="flow-line" marker-end="url(#deArrow)" />
+
+  <!-- 2. Bronze to Silver -->
+  <path d="M 510 420 L 510 448" class="flow-line" marker-end="url(#deArrow)" />
+  <text x="520" y="438" class="conn-label">Cleanse, Dedupe &amp; SCD2</text>
+
+  <!-- 3. Silver to Gold -->
+  <path d="M 670 420 L 748 270" class="flow-line" marker-end="url(#deArrow)" />
+  <text x="680" y="335" class="conn-label">dbt Transformations</text>
+
+  <!-- 4. Gold to 5-Layer QA -->
+  <path d="M 915 430 L 915 448" class="flow-line-emerald" marker-end="url(#deArrowEmerald)" />
+  <text x="925" y="442" class="conn-label" fill="#059669">Pre-Publication Assertions</text>
+
+  <!-- 5. QA Pass to Serving -->
+  <path d="M 1080 540 L 1158 540" class="flow-line-emerald" marker-end="url(#deArrowEmerald)" />
+  <text x="1090" y="530" class="conn-label" fill="#059669">Strict Read-Only Mount</text>
+</svg>

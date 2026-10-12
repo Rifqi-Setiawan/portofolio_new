@@ -136,6 +136,41 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     }
   },
   {
+    id: "proj-de-2",
+    slug: "national-food-inflation-lakehouse",
+    title: "National Food Lakehouse",
+    role: "LEAD DATA ENGINEER & ARCHITECT",
+    year: "2026",
+    category: "Data Engineering & Lakehouse",
+    description: "An end-to-end Medallion Lakehouse and macro inflation early-warning platform ingesting PIHPS Bank Indonesia and market telemetry across 38 provinces with DuckDB Star Schema, dbt-core, 5-layer automated quality gates (55 assertions), and Snowflake Cloud DW sync, outperforming official BPS monthly inflation reporting latency by 3 weeks.",
+    technologies: ["DuckDB", "dbt", "Python", "FastAPI", "Snowflake", "Docker"],
+    featured: false,
+    accentBg: "rgb(240, 249, 255)",
+    image: "/projects/food_inflation_mockup.webp",
+    images: [
+      "/projects/food_inflation_mockup.webp",
+      "/projects/food_inflation_analytics.webp",
+    ],
+    liveUrl: "https://food.rifqisetiawan.my.id",
+    repoUrl: "https://github.com/Rifqi-Setiawan/national-food-lakehouse",
+    caseStudy: {
+      en: [
+        "Architected an end-to-end Medallion Lakehouse (Bronze ZSTD Parquet -> Silver SCD Type 2 -> Gold Kimball Star Schema) ingesting 418 daily commodity observables across 38 Indonesian provinces.",
+        "Bypassed official BPS monthly inflation reporting latency by 3 weeks, delivering daily nowcasting signals, Regional Price Disparity Index (RPDI), and provincial UMR purchasing power deficit analysis.",
+        "Engineered an automated 5-Layer Data Quality Gate (L1 schema invariance, L2 nullability, L3 price range bounds, L4 referential integrity, L5 volatility Z-scores) with automated Dead-Letter Queue quarantine on >30% spikes.",
+        "Implemented a hybrid serving architecture: high-concurrency read-only FastAPI microservice backed by DuckDB connection pooling (<28ms P99 latency) plus automated external staging to Snowflake Cloud Data Warehouse (OLZKRKR-WM24562).",
+        "Developed a production Next.js decision intelligence dashboard featuring an interactive 38-province SVG choropleth heatmap, 40 real-time supply bottleneck alerts, and Power BI semantic modeling assets (.pbip with 7 DAX measures)."
+      ],
+      id: [
+        "Merancang arsitektur Medallion Lakehouse end-to-end (Bronze ZSTD Parquet -> Silver SCD Type 2 -> Gold Skema Bintang Kimball) yang memproses 418 observasi komoditas harian di 38 provinsi Indonesia.",
+        "Memangkas jeda pelaporan inflasi bulanan resmi BPS hingga 3 minggu lebih awal, menghasilkan sinyal nowcasting harian, Indeks Disparitas Harga Regional (RPDI), dan analisis defisit daya beli upah minimum (UMR).",
+        "Merekayasa Framework Kualitas Data 5-Layer otomatis (L1 invariansi skema, L2 nullability, L3 batas wajar harga, L4 integritas referensial, L5 volatilitas Z-score) dengan karantina Dead-Letter Queue otomatis pada lonjakan >30%.",
+        "Menerapkan arsitektur penyajian hybrid: microservice FastAPI read-only berlatensi rendah didukung pool koneksi DuckDB (P99 < 28ms) serta replikasi stage eksternal otomatis ke Snowflake Cloud Data Warehouse.",
+        "Membangun dashboard pengambil keputusan interaktif berbasis Next.js dengan peta koroplet 38 provinsi, feed 40 peringatan dini pasokan, dan aset model semantik Power BI (.pbip dengan 7 ukuran DAX)."
+      ]
+    }
+  },
+  {
     id: "proj-1",
     slug: "wellmom-maternal-health",
     title: "WellMom",
