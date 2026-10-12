@@ -1,0 +1,396 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" style="background:#ffffff;">
+  <defs>
+    <!-- Arrow Marker -->
+    <marker id="deArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="deArrowDashed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="deArrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#059669" />
+    </marker>
+
+    <!-- Gradients -->
+    <linearGradient id="bronzeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b45309" />
+      <stop offset="100%" stop-color="#78350f" />
+    </linearGradient>
+
+    <linearGradient id="silverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#64748b" />
+      <stop offset="100%" stop-color="#334155" />
+    </linearGradient>
+
+    <linearGradient id="fastapiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.07" />
+    </filter>
+  </defs>
+
+  <style>
+    .title-main { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif; font-weight: 700; font-size: 26px; fill: #0f172a; letter-spacing: -0.4px; }
+    .title-sub { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif; font-weight: 400; font-size: 14px; fill: #64748b; }
+    .tier-header { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.5px; text-transform: uppercase; }
+    .metric-badge { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 700; }
+    .conn-label { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif; font-weight: 600; font-size: 11px; fill: #0284c7; }
+    .flow-line { fill: none; stroke: #0284c7; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .flow-line-dashed { fill: none; stroke: #0284c7; stroke-width: 1.8; stroke-dasharray: 6,6; stroke-linecap: round; stroke-linejoin: round; }
+    .flow-line-emerald { fill: none; stroke: #059669; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+
+  <!-- ================= TOP HEADER ================= -->
+  <g transform="translate(80, 50)">
+    <text x="0" y="0" class="title-main">TechHiring.id — Medallion Lakehouse &amp; Data Pipeline Architecture</text>
+    <text x="0" y="24" class="title-sub">End-to-End Data Engineering Pipeline: 5-Portal Telemetry Ingestion, DuckDB Medallion Lakehouse, dbt Star Schema, 5-Layer Quality Gates &amp; Blue/Green Publishing</text>
+  </g>
+
+  <!-- ================= TIER 1: MULTI-PORTAL SOURCES (LEFT) ================= -->
+  <g transform="translate(60, 140)">
+    <rect x="0" y="0" width="230" height="780" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+    <text x="24" y="36" class="tier-header" fill="#475569">1. SOURCES &amp; CRAWLERS</text>
+
+    <!-- Source 1: Jobstreet -->
+    <g transform="translate(20, 60)">
+      <rect x="0" y="0" width="190" height="95" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#softShadow)" />
+      <circle cx="28" cy="28" r="14" fill="#0284c7" />
+      <text x="28" y="34" font-family="sans-serif" font-weight="700" font-size="14" fill="#ffffff" text-anchor="middle">J</text>
+      <text x="50" y="26" font-family="Segoe UI, sans-serif" font-weight="700" font-size="13" fill="#0f172a">Jobstreet ID</text>
+      <text x="50" y="42" font-family="Segoe UI, sans-serif" font-size="11" fill="#64748b">Enterprise &amp; BUMN</text>
+      <line x1="12" y1="58" x2="178" y2="58" stroke="#f1f5f9" />
+      <text x="12" y="76" class="metric-badge" fill="#0284c7">1,086 Conformed Jobs</text>
+      <text x="12" y="90" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#64748b">REST Regional Ingest</text>
+    </g>
+
+    <!-- Source 2: Glints -->
+    <g transform="translate(20, 175)">
+      <rect x="0" y="0" width="190" height="95" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#softShadow)" />
+      <circle cx="28" cy="28" r="14" fill="#ef4444" />
+      <text x="28" y="34" font-family="sans-serif" font-weight="700" font-size="14" fill="#ffffff" text-anchor="middle">G</text>
+      <text x="50" y="26" font-family="Segoe UI, sans-serif" font-weight="700" font-size="13" fill="#0f172a">Glints ID</text>
+      <text x="50" y="42" font-family="Segoe UI, sans-serif" font-size="11" fill="#64748b">Startups &amp; Tech Scaleups</text>
+      <line x1="12" y1="58" x2="178" y2="58" stroke="#f1f5f9" />
+      <text x="12" y="76" class="metric-badge" fill="#ef4444">487 Conformed Jobs</text>
+      <text x="12" y="90" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#64748b">GraphQL Backend Stream</text>
+    </g>
+
+    <!-- Source 3: LinkedIn -->
+    <g transform="translate(20, 290)">
+      <rect x="0" y="0" width="190" height="95" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#softShadow)" />
+      <circle cx="28" cy="28" r="14" fill="#0077b5" />
+      <text x="28" y="34" font-family="sans-serif" font-weight="700" font-size="14" fill="#ffffff" text-anchor="middle">in</text>
+      <text x="50" y="26" font-family="Segoe UI, sans-serif" font-weight="700" font-size="13" fill="#0f172a">LinkedIn ID</text>
+      <text x="50" y="42" font-family="Segoe UI, sans-serif" font-size="11" fill="#64748b">Multinationals &amp; Remote</text>
+      <line x1="12" y1="58" x2="178" y2="58" stroke="#f1f5f9" />
+      <text x="12" y="76" class="metric-badge" fill="#0077b5">448 Conformed Jobs</text>
+      <text x="12" y="90" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#64748b">Guest Search Matrix</text>
+    </g>
+
+    <!-- Source 4: Indeed -->
+    <g transform="translate(20, 405)">
+      <rect x="0" y="0" width="190" height="95" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#softShadow)" />
+      <circle cx="28" cy="28" r="14" fill="#2164f3" />
+      <text x="28" y="34" font-family="sans-serif" font-weight="700" font-size="14" fill="#ffffff" text-anchor="middle">I</text>
+      <text x="50" y="26" font-family="Segoe UI, sans-serif" font-weight="700" font-size="13" fill="#0f172a">Indeed ID</text>
+      <text x="50" y="42" font-family="Segoe UI, sans-serif" font-size="11" fill="#64748b">Corporate &amp; Direct Apply</text>
+      <line x1="12" y1="58" x2="178" y2="58" stroke="#f1f5f9" />
+      <text x="12" y="76" class="metric-badge" fill="#2164f3">80 Conformed Jobs</text>
+      <text x="12" y="90" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#64748b">Rate-Limited Extractor</text>
+    </g>
+
+    <!-- Source 5: Kalibrr -->
+    <g transform="translate(20, 520)">
+      <rect x="0" y="0" width="190" height="95" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#softShadow)" />
+      <circle cx="28" cy="28" r="14" fill="#10b981" />
+      <text x="28" y="34" font-family="sans-serif" font-weight="700" font-size="14" fill="#ffffff" text-anchor="middle">K</text>
+      <text x="50" y="26" font-family="Segoe UI, sans-serif" font-weight="700" font-size="13" fill="#0f172a">Kalibrr ID</text>
+      <text x="50" y="42" font-family="Segoe UI, sans-serif" font-size="11" fill="#64748b">Banking &amp; Tech Trainee</text>
+      <line x1="12" y1="58" x2="178" y2="58" stroke="#f1f5f9" />
+      <text x="12" y="76" class="metric-badge" fill="#10b981">14 Conformed Jobs</text>
+      <text x="12" y="90" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#64748b">Public Search Ingest</text>
+    </g>
+
+    <!-- Politeness Box -->
+    <g transform="translate(20, 635)">
+      <rect x="0" y="0" width="190" height="125" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1" />
+      <text x="12" y="22" font-family="Segoe UI, sans-serif" font-weight="700" font-size="11" fill="#1e40af">INGESTION SAFETY:</text>
+      <text x="12" y="42" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#1e3a8a">• Token Bucket Limiter</text>
+      <text x="12" y="58" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#1e3a8a">• 7–9s Jitter Politeness</text>
+      <text x="12" y="74" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#1e3a8a">• Fast-Trip Circuit Breaker</text>
+      <text x="12" y="90" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#1e3a8a">• Dynamic Early Stopping</text>
+      <text x="12" y="106" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#1e3a8a">• Egress Allowlist Policy</text>
+    </g>
+  </g>
+
+  <!-- ================= TIER 2: BRONZE & SILVER MEDALLION ================= -->
+  <g transform="translate(330, 140)">
+    <rect x="0" y="0" width="360" height="780" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+    <text x="24" y="36" class="tier-header" fill="#475569">2. BRONZE &amp; SILVER MEDALLION</text>
+
+    <!-- Bronze Box (Height: 220, Ends at y=280 inside group -> Absolute y=420) -->
+    <g transform="translate(20, 60)">
+      <rect x="0" y="0" width="320" height="220" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#softShadow)" />
+      <rect x="16" y="14" width="28" height="28" rx="6" fill="url(#bronzeGrad)" />
+      <text x="30" y="33" font-family="sans-serif" font-weight="700" font-size="13" fill="#ffffff" text-anchor="middle">B</text>
+      <text x="52" y="26" font-family="Segoe UI, sans-serif" font-weight="700" font-size="13" fill="#92400e">BRONZE LAYER (Raw Store)</text>
+      <text x="52" y="42" font-family="Segoe UI, sans-serif" font-size="11" fill="#64748b">Partitioned Immutable JSON.GZ</text>
+      
+      <line x1="16" y1="56" x2="304" y2="56" stroke="#f1f5f9" />
+      <text x="16" y="78" font-family="Segoe UI, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="600">Storage Partitioning:</tspan> data/raw/jobs_id/YYYY/MM/</text>
+      <text x="16" y="98" font-family="Segoe UI, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="600">Cryptographic Integrity:</tspan> SHA-256 Manifests</text>
+      <text x="16" y="118" font-family="Segoe UI, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="600">Audit Envelope Log:</tspan> bronze_envelope_log (9 batches)</text>
+      <text x="16" y="138" font-family="Segoe UI, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="600">Provenance Tracking:</tspan> Run ID, source, ingest timestamp</text>
+      
+      <rect x="16" y="155" width="288" height="52" rx="6" fill="#fef3c7" stroke="#fde68a" />
+      <text x="26" y="176" class="metric-badge" fill="#92400e">Total Observations: 15,424 records</text>
+      <text x="26" y="194" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#78350f">Immutable payloads preserved for historical backfills</text>
+    </g>
+
+    <!-- Silver Box (Starts at y=330 inside group -> Absolute y=470, Height: 425) -->
+    <g transform="translate(20, 330)">
+      <rect x="0" y="0" width="320" height="430" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#softShadow)" />
+      <rect x="16" y="14" width="28" height="28" rx="6" fill="url(#silverGrad)" />
+      <text x="30" y="33" font-family="sans-serif" font-weight="700" font-size="13" fill="#ffffff" text-anchor="middle">S</text>
+      <text x="52" y="26" font-family="Segoe UI, sans-serif" font-weight="700" font-size="13" fill="#334155">SILVER LAYER (Conformed)</text>
+      <text x="52" y="42" font-family="Segoe UI, sans-serif" font-size="11" fill="#64748b">Cleaned, Deduplicated &amp; Enriched</text>
+      
+      <line x1="16" y1="56" x2="304" y2="56" stroke="#f1f5f9" />
+      <text x="16" y="78" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#334155">• <tspan font-weight="600">Cross-Portal Deduplication:</tspan></text>
+      <text x="26" y="98" font-family="Segoe UI, sans-serif" font-size="11" fill="#64748b">Fuzzy similarity &amp; exact composite key matching</text>
+      
+      <text x="16" y="122" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#334155">• <tspan font-weight="600">Temporal Currency Normalization (FX):</tspan></text>
+      <text x="26" y="142" font-family="Segoe UI, sans-serif" font-size="11" fill="#64748b">As-of-date spot rate + 7-day lookback fallback</text>
+      <text x="26" y="158" font-family="Segoe UI, sans-serif" font-size="11" fill="#64748b">Standardized to IDR without floating point loss</text>
+
+      <text x="16" y="184" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#334155">• <tspan font-weight="600">Tech Stack &amp; Skill Extraction:</tspan></text>
+      <text x="26" y="204" font-family="Segoe UI, sans-serif" font-size="11" fill="#64748b">Regex &amp; token extraction across 113 taxonomy skills</text>
+
+      <text x="16" y="230" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#334155">• <tspan font-weight="600">Canonical URL Sanitation:</tspan></text>
+      <text x="26" y="250" font-family="Segoe UI, sans-serif" font-size="11" fill="#64748b">Direct apply linking &amp; tracking parameter strip</text>
+
+      <rect x="16" y="275" width="288" height="135" rx="6" fill="#f8fafc" stroke="#e2e8f0" />
+      <text x="26" y="300" class="metric-badge" fill="#0f172a">conformed_job_postings: 14,608 rows</text>
+      <text x="26" y="322" class="metric-badge" fill="#0f172a">dim_companies: 1,429 entities</text>
+      <text x="26" y="344" class="metric-badge" fill="#0f172a">dim_roles: 659 standardized roles</text>
+      <text x="26" y="366" class="metric-badge" fill="#0f172a">dim_skills: 113 technical taxonomy items</text>
+      <text x="26" y="392" class="metric-badge" fill="#059669">✓ 0 Quarantined Records in Production</text>
+    </g>
+  </g>
+
+  <!-- ================= TIER 3: TRANSFORMATION & QUALITY GATES ================= -->
+  <g transform="translate(730, 140)">
+    <rect x="0" y="0" width="370" height="780" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+    <text x="24" y="36" class="tier-header" fill="#475569">3. DUCKDB, DBT &amp; QUALITY GATES</text>
+
+    <!-- Gold Box (Height: 220, Ends at y=280 inside group -> Absolute y=420) -->
+    <g transform="translate(20, 60)">
+      <rect x="0" y="0" width="330" height="220" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#softShadow)" />
+      
+      <rect x="16" y="14" width="65" height="24" rx="4" fill="#ff694b" />
+      <text x="48" y="30" font-family="Segoe UI, sans-serif" font-weight="700" font-size="11" fill="#ffffff" text-anchor="middle">dbt Core</text>
+
+      <rect x="88" y="14" width="80" height="24" rx="4" fill="#fff000" stroke="#ca8a04" />
+      <text x="128" y="30" font-family="Segoe UI, sans-serif" font-weight="800" font-size="11" fill="#713f12" text-anchor="middle">DuckDB OLAP</text>
+      
+      <text x="16" y="58" font-family="Segoe UI, sans-serif" font-weight="700" font-size="13" fill="#0f172a">Dimensional Star Schema (Gold)</text>
+      <line x1="16" y1="68" x2="314" y2="68" stroke="#f1f5f9" />
+
+      <text x="16" y="88" font-family="Segoe UI, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="600">fct_job_postings:</tspan> 2,115 active vacancies</text>
+      <text x="16" y="108" font-family="Segoe UI, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="600">bridge_job_skills:</tspan> 714 skill associations</text>
+      <text x="16" y="128" font-family="Segoe UI, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="600">dim_locations:</tspan> 102 verified Indonesian regions</text>
+      <text x="16" y="148" font-family="Segoe UI, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="600">dim_exchange_rates:</tspan> 20 daily FX pairings</text>
+      
+      <rect x="16" y="160" width="298" height="48" rx="6" fill="#f0fdf4" stroke="#bbf7d0" />
+      <text x="26" y="179" class="metric-badge" fill="#166534">mart_salary_benchmark_idr_monthly (124)</text>
+      <text x="26" y="197" class="metric-badge" fill="#166534">mart_tech_demand_indonesia (180)</text>
+    </g>
+
+    <!-- 5-Layer Quality Gate Box (Starts at y=330 inside group -> Absolute y=470, Height: 430) -->
+    <g transform="translate(20, 330)">
+      <rect x="0" y="0" width="330" height="430" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.8" filter="url(#softShadow)" />
+      <rect x="16" y="14" width="32" height="26" rx="5" fill="#059669" />
+      <text x="32" y="32" font-family="sans-serif" font-weight="700" font-size="12" fill="#ffffff" text-anchor="middle">QA</text>
+      <text x="56" y="26" font-family="Segoe UI, sans-serif" font-weight="700" font-size="13" fill="#065f46">5-LAYER QUALITY GATES</text>
+      <text x="56" y="42" font-family="Segoe UI, sans-serif" font-size="11" fill="#64748b">gate_runner.py Automated Assertions</text>
+      <line x1="16" y1="56" x2="314" y2="56" stroke="#f1f5f9" />
+
+      <rect x="16" y="68" width="298" height="58" rx="6" fill="#f8fafc" stroke="#e2e8f0" />
+      <text x="26" y="88" font-family="Segoe UI, sans-serif" font-weight="700" font-size="11" fill="#0f172a">L1: SCHEMA CONFORMANCE</text>
+      <text x="26" y="106" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#64748b">Mandatory columns, data types, header integrity</text>
+
+      <rect x="16" y="136" width="298" height="58" rx="6" fill="#f8fafc" stroke="#e2e8f0" />
+      <text x="26" y="156" font-family="Segoe UI, sans-serif" font-weight="700" font-size="11" fill="#0f172a">L2: NULLABILITY &amp; UNIQUENESS</text>
+      <text x="26" y="174" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#64748b">Zero nulls on PKs, composite deduplication keys</text>
+
+      <rect x="16" y="204" width="298" height="58" rx="6" fill="#f8fafc" stroke="#e2e8f0" />
+      <text x="26" y="224" font-family="Segoe UI, sans-serif" font-weight="700" font-size="11" fill="#0f172a">L3: RANGE &amp; DOMAIN VALIDATION</text>
+      <text x="26" y="242" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#64748b">Realistic salary boundaries (Rp 1 Jt – Rp 150 Jt)</text>
+
+      <rect x="16" y="272" width="298" height="58" rx="6" fill="#f8fafc" stroke="#e2e8f0" />
+      <text x="26" y="292" font-family="Segoe UI, sans-serif" font-weight="700" font-size="11" fill="#0f172a">L4: REFERENTIAL INTEGRITY</text>
+      <text x="26" y="310" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#64748b">Foreign key constraints across facts &amp; dimensions</text>
+
+      <rect x="16" y="340" width="298" height="68" rx="6" fill="#f0fdf4" stroke="#86efac" />
+      <text x="26" y="362" font-family="Segoe UI, sans-serif" font-weight="700" font-size="11" fill="#15803d">L5: ANTI-CONTAMINATION &amp; PURITY</text>
+      <text x="26" y="380" class="metric-badge" fill="#166534">55/55 Tests Passing • 0 Mock Leakage</text>
+      <text x="26" y="396" font-family="Segoe UI, sans-serif" font-size="10" fill="#15803d">Pre-publication gate halts corrupt deployments</text>
+    </g>
+  </g>
+
+  <!-- ================= TIER 4: PUBLISHING & SERVING ================= -->
+  <g transform="translate(1140, 140)">
+    <rect x="0" y="0" width="720" height="780" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+    <text x="24" y="36" class="tier-header" fill="#475569">4. BLUE/GREEN DEPLOYMENT &amp; SERVING</text>
+
+    <!-- Blue / Green Atomic Lakehouse Publisher Box (Height: 250, Ends at absolute y=450) -->
+    <g transform="translate(20, 60)">
+      <rect x="0" y="0" width="680" height="250" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#softShadow)" />
+      
+      <rect x="16" y="14" width="30" height="26" rx="5" fill="#0284c7" />
+      <text x="31" y="32" font-family="sans-serif" font-weight="700" font-size="12" fill="#ffffff" text-anchor="middle">B/G</text>
+      <text x="56" y="26" font-family="Segoe UI, sans-serif" font-weight="700" font-size="13" fill="#0f172a">BLUE / GREEN ATOMIC LAKEHOUSE PUBLISHING</text>
+      <text x="56" y="42" font-family="Segoe UI, sans-serif" font-size="11" fill="#64748b">Zero-Downtime Atomic Symlink Swapping with In-Flight Connection Refcounting</text>
+      <line x1="16" y1="56" x2="664" y2="56" stroke="#f1f5f9" />
+
+      <!-- Staging Release -->
+      <g transform="translate(20, 70)">
+        <rect x="0" y="0" width="290" height="100" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1" />
+        <text x="16" y="24" font-family="Segoe UI, sans-serif" font-weight="700" font-size="12" fill="#1e40af">1. Staged Release (Green)</text>
+        <text x="16" y="42" class="metric-badge" fill="#1e3a8a">data/releases/&lt;timestamp&gt;_&lt;sha&gt;/</text>
+        <text x="16" y="62" font-family="Segoe UI, sans-serif" font-size="11" fill="#3b82f6">• DuckDB compiled &amp; indexed</text>
+        <text x="16" y="80" font-family="Segoe UI, sans-serif" font-size="11" fill="#059669">• chmod 0444 read-only immutability</text>
+      </g>
+
+      <!-- Symlink Switch -->
+      <g transform="translate(325, 105)">
+        <path d="M 0 20 L 30 20" stroke="#0284c7" stroke-width="3" marker-end="url(#deArrow)" />
+        <text x="15" y="10" font-family="Segoe UI, sans-serif" font-weight="700" font-size="10" fill="#0284c7" text-anchor="middle">ATOMIC SWAP</text>
+        <text x="15" y="40" font-family="Segoe UI, sans-serif" font-size="9.5" fill="#64748b" text-anchor="middle">ln -sfn</text>
+      </g>
+
+      <!-- Active Production Symlink -->
+      <g transform="translate(370, 70)">
+        <rect x="0" y="0" width="290" height="100" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.2" />
+        <text x="16" y="24" font-family="Segoe UI, sans-serif" font-weight="700" font-size="12" fill="#15803d">2. Production Release (Blue)</text>
+        <text x="16" y="42" class="metric-badge" fill="#166534">data/active_release -&gt; &lt;staged&gt;</text>
+        <text x="16" y="62" font-family="Segoe UI, sans-serif" font-size="11" fill="#15803d">• SHA-256 Checksum verified</text>
+        <text x="16" y="80" font-family="Segoe UI, sans-serif" font-size="11" fill="#15803d">• Zero lock contention, zero stale reads</text>
+      </g>
+
+      <!-- Metadata -->
+      <rect x="20" y="185" width="640" height="52" rx="6" fill="#f8fafc" stroke="#e2e8f0" />
+      <text x="32" y="206" font-family="Segoe UI, sans-serif" font-weight="700" font-size="11" fill="#0f172a">LIVE METADATA (/api/v1/meta/release):</text>
+      <text x="32" y="224" class="metric-badge" fill="#0284c7">Release ID: 20261007T035025Z_79766ac28b0f | Inode: 1881634 | Status: ACTIVE (Connected)</text>
+    </g>
+
+    <!-- Serving Layer Box (Starts at y=330 inside group -> Absolute y=470, Height: 430) -->
+    <g transform="translate(20, 330)">
+      <rect x="0" y="0" width="680" height="430" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#softShadow)" />
+      
+      <rect x="16" y="14" width="30" height="26" rx="5" fill="#059669" />
+      <text x="31" y="32" font-family="sans-serif" font-weight="700" font-size="12" fill="#ffffff" text-anchor="middle">API</text>
+      <text x="56" y="26" font-family="Segoe UI, sans-serif" font-weight="700" font-size="13" fill="#0f172a">SERVING &amp; ANALYTICAL PRESENTATION</text>
+      <text x="56" y="42" font-family="Segoe UI, sans-serif" font-size="11" fill="#64748b">FastAPI Read-Only OLAP Engine &amp; Next.js 15 Web Dashboard</text>
+      <line x1="16" y1="56" x2="664" y2="56" stroke="#f1f5f9" />
+
+      <!-- FastAPI Engine -->
+      <g transform="translate(20, 75)">
+        <rect x="0" y="0" width="305" height="175" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+        <rect x="14" y="14" width="36" height="36" rx="8" fill="url(#fastapiGrad)" />
+        <text x="32" y="38" font-family="sans-serif" font-weight="800" font-size="16" fill="#ffffff" text-anchor="middle">⚡</text>
+        <text x="60" y="28" font-family="Segoe UI, sans-serif" font-weight="700" font-size="13" fill="#0f172a">FastAPI OLAP Service</text>
+        <text x="60" y="44" font-family="Segoe UI, sans-serif" font-size="11" fill="#64748b">Port 8096 (Read-Only Pool)</text>
+        
+        <text x="14" y="72" font-family="Segoe UI, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="600">Strict Read-Only Connection Pool:</tspan></text>
+        <text x="24" y="90" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#64748b">duckdb.connect(..., read_only=True)</text>
+        <text x="14" y="112" font-family="Segoe UI, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="600">Sub-second Latency:</tspan> P99 &lt; 25ms</text>
+        <text x="14" y="132" font-family="Segoe UI, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="600">In-Flight Refcounting:</tspan> Query protection</text>
+        <text x="14" y="152" font-family="Segoe UI, sans-serif" font-size="11" fill="#334155">• Non-blocking parallel analytical queries</text>
+      </g>
+
+      <!-- Next.js 15 Dashboard -->
+      <g transform="translate(355, 75)">
+        <rect x="0" y="0" width="305" height="175" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+        <rect x="14" y="14" width="36" height="36" rx="8" fill="#0f172a" />
+        <text x="32" y="39" font-family="sans-serif" font-weight="800" font-size="20" fill="#ffffff" text-anchor="middle">N</text>
+        <text x="60" y="28" font-family="Segoe UI, sans-serif" font-weight="700" font-size="13" fill="#0f172a">Next.js 15 Web Portal</text>
+        <text x="60" y="44" font-family="Segoe UI, sans-serif" font-size="11" fill="#64748b">Port 8095 (jobs.rifqisetiawan.my.id)</text>
+
+        <text x="14" y="72" font-family="Segoe UI, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="600">Tab 1:</tspan> Job Search &amp; Deduplicated Listings</text>
+        <text x="14" y="94" font-family="Segoe UI, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="600">Tab 2:</tspan> Salary Benchmark &amp; Boxplot Ladder</text>
+        <text x="14" y="116" font-family="Segoe UI, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="600">Tab 3:</tspan> Tech Stack &amp; Skill Demand Matrix</text>
+        <text x="14" y="138" font-family="Segoe UI, sans-serif" font-size="11" fill="#334155">• First-party privacy analytics beacon</text>
+        <text x="14" y="158" font-family="Segoe UI, sans-serif" font-size="11" fill="#334155">• Client-side instant filter responsiveness</text>
+      </g>
+
+      <!-- Contract Endpoints Box -->
+      <rect x="20" y="270" width="640" height="135" rx="6" fill="#f1f5f9" stroke="#cbd5e1" />
+      <text x="32" y="294" font-family="Segoe UI, sans-serif" font-weight="700" font-size="11.5" fill="#0f172a">PRODUCTION CONTRACT ENDPOINTS:</text>
+      <text x="32" y="316" class="metric-badge" fill="#0284c7">GET /api/v1/jobs?discipline=data&amp;limit=20</text>
+      <text x="32" y="338" class="metric-badge" fill="#0284c7">GET /api/v1/salaries/benchmark?currency=IDR</text>
+      <text x="32" y="360" class="metric-badge" fill="#0284c7">GET /api/v1/skills/demand?role=data-engineer</text>
+      <text x="32" y="382" class="metric-badge" fill="#059669">GET /health/live • GET /health/ready • GET /api/v1/meta/release</text>
+    </g>
+  </g>
+
+  <!-- ================= PIPELINE CONNECTOR ARROWS (PRECISELY IN GAPS) ================= -->
+
+  <!-- Flow 1: Sources -> Bronze (Horizontal at y=250) -->
+  <path d="M 290 250 L 350 250" class="flow-line" marker-end="url(#deArrow)" />
+  <g transform="translate(300, 235)">
+    <rect x="-4" y="-12" width="70" height="18" rx="4" fill="#ffffff" />
+    <text x="0" y="0" class="conn-label">Extract</text>
+  </g>
+
+  <!-- Flow 2: Bronze -> Silver (Vertical gap between y=420 and y=470 at x=510) -->
+  <path d="M 510 420 L 510 470" class="flow-line" marker-end="url(#deArrow)" />
+  <g transform="translate(520, 448)">
+    <rect x="-4" y="-12" width="75" height="18" rx="4" fill="#ffffff" />
+    <text x="0" y="0" class="conn-label">Normalize</text>
+  </g>
+
+  <!-- Flow 3: Silver -> dbt-duckdb Gold (Horizontal at y=550) -->
+  <path d="M 670 550 L 750 550" class="flow-line" marker-end="url(#deArrow)" />
+  <g transform="translate(685, 535)">
+    <rect x="-4" y="-12" width="60" height="18" rx="4" fill="#ffffff" />
+    <text x="0" y="0" class="conn-label">Model</text>
+  </g>
+
+  <!-- Flow 4: dbt Models -> 5-Layer Quality Gates (Vertical gap between y=420 and y=470 at x=915) -->
+  <path d="M 915 420 L 915 470" class="flow-line-emerald" marker-end="url(#deArrowEmerald)" />
+  <g transform="translate(925, 448)">
+    <rect x="-4" y="-12" width="65" height="18" rx="4" fill="#ffffff" />
+    <text x="0" y="0" font-family="Segoe UI, sans-serif" font-weight="600" font-size="11" fill="#059669">Validate</text>
+  </g>
+
+  <!-- Flow 5: Quality Gates -> Blue/Green Publishing (Horizontal at y=650) -->
+  <path d="M 1080 650 L 1160 650" class="flow-line-emerald" marker-end="url(#deArrowEmerald)" />
+  <g transform="translate(1095, 635)">
+    <rect x="-4" y="-12" width="70" height="18" rx="4" fill="#ffffff" />
+    <text x="0" y="0" font-family="Segoe UI, sans-serif" font-weight="600" font-size="11" fill="#059669">Promote</text>
+  </g>
+
+  <!-- Flow 6: Active Release -> FastAPI Service (Vertical gap between y=450 and y=470 at x=1310) -->
+  <path d="M 1310 450 L 1310 470" class="flow-line" marker-end="url(#deArrow)" />
+  <g transform="translate(1320, 462)">
+    <rect x="-4" y="-10" width="85" height="16" rx="4" fill="#ffffff" />
+    <text x="0" y="0" class="conn-label">Read Mount</text>
+  </g>
+
+  <!-- Flow 7: FastAPI -> Next.js Web (Inside Serving box at y=585) -->
+  <path d="M 1465 585 L 1515 585" class="flow-line" marker-end="url(#deArrow)" />
+  <g transform="translate(1475, 570)">
+    <rect x="-4" y="-12" width="45" height="18" rx="4" fill="#ffffff" />
+    <text x="0" y="0" class="conn-label">JSON</text>
+  </g>
+
+  <!-- ================= BOTTOM FOOTER ATTRIBUTION ================= -->
+  <g transform="translate(80, 1025)">
+    <text x="0" y="20" font-family="Segoe UI, sans-serif" font-size="12" fill="#64748b">Verified Data Engineering Lakehouse Architecture • 258 Tests Passing 100% • DuckDB &amp; dbt-duckdb Powered</text>
+    <text x="1380" y="20" font-family="Segoe UI, sans-serif" font-size="12" fill="#64748b">Engineered by <tspan fill="#0284c7" font-weight="700">Muhammad Rifqi Setiawan</tspan> — Lead Data Engineer</text>
+  </g>
+</svg>

@@ -11,6 +11,8 @@ export interface ProjectItem {
   accentBg: string;
   image?: string;
   images?: string[];
+  liveUrl?: string;
+  repoUrl?: string;
   caseStudy?: {
     en: string[];
     id: string[];
@@ -98,6 +100,42 @@ export const TECH_STACK: TechStackItem[] = [
 
 export const FEATURED_PROJECTS: ProjectItem[] = [
   {
+    id: "proj-de-1",
+    slug: "techhiring-data-lakehouse-intelligence",
+    title: "TechHiring.id",
+    role: "LEAD DATA ENGINEER & ARCHITECT",
+    year: "2026",
+    category: "Data Engineering & Lakehouse",
+    description: "An end-to-end Medallion lakehouse and salary intelligence platform ingesting, standardizing, and modeling Indonesia tech hiring telemetry across 5 job portals (LinkedIn, Glints, Jobstreet, Indeed, Kalibrr) with DuckDB Star Schema, dbt-duckdb, 5-layer automated quality gates, and blue/green zero-downtime publishing.",
+    technologies: ["DuckDB", "dbt", "Python", "FastAPI", "Next.js 15", "Docker"],
+    featured: true,
+    accentBg: "rgb(241, 245, 249)",
+    image: "/projects/techhiring_mockup.webp",
+    images: [
+      "/projects/techhiring_mockup.webp",
+      "/projects/techhiring_salary_benchmark.webp",
+      "/projects/techhiring_tech_stack_trends.webp",
+    ],
+    liveUrl: "https://jobs.rifqisetiawan.my.id",
+    repoUrl: "https://github.com/Rifqi-Setiawan/indonesia-tech-hiring-platform",
+    caseStudy: {
+      en: [
+        "Architected an end-to-end Medallion Lakehouse (Bronze -> Silver -> Gold) processing 15,400+ raw observations and 14,600+ conformed tech postings across 5 Indonesian portals.",
+        "Modeled analytical dimensional data marts using DuckDB and dbt-duckdb with sub-second P99 query latency (<25ms) and IEEE-754 loss-free temporal currency normalization.",
+        "Engineered an automated 5-Layer Data Quality Framework (L1 schema, L2 nullability, L3 domain ranges, L4 referential integrity, L5 zero-contamination) with 55 pre-publication gate assertions.",
+        "Implemented zero-downtime Blue/Green atomic symlink publishing with read-only release immutability (chmod 0444) and in-flight query refcounting.",
+        "Built decoupled serving layer featuring a strict read-only FastAPI OLAP microservice and Next.js 15 production web dashboard with salary boxplot ladders and skill taxonomy matrix."
+      ],
+      id: [
+        "Merancang arsitektur Medallion Lakehouse end-to-end (Bronze -> Silver -> Gold) yang memproses 15.400+ observasi mentah dan 14.600+ lowongan kerja IT terstandarisasi dari 5 portal Indonesia.",
+        "Memodelkan data mart analitis skema bintang menggunakan DuckDB dan dbt-duckdb dengan latensi query P99 sub-detik (<25ms) serta normalisasi kurs mata uang temporal bebas kehilangan presisi.",
+        "Merekayasa Framework Kualitas Data 5-Layer otomatis (L1 skema, L2 nullability, L3 rentang domain, L4 integritas referensial, L5 zero-contamination) dengan 55 asersi gate pra-publikasi.",
+        "Menerapkan mekanisme Blue/Green atomic symlink publishing tanpa downtime dengan immutabilitas rilis read-only (chmod 0444) dan refcounting koneksi in-flight.",
+        "Membangun lapisan penyajian terpisah mencakup microservice OLAP FastAPI read-only berkecepatan tinggi dan dashboard web Next.js 15 dengan visualisasi boxplot tangga gaji dan matriks keahlian."
+      ]
+    }
+  },
+  {
     id: "proj-1",
     slug: "wellmom-maternal-health",
     title: "WellMom",
@@ -111,9 +149,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     image: "/projects/wellmom_ecosystem_mockup.webp",
     images: [
       "/projects/wellmom_ecosystem_mockup.webp",
-      "/projects/wellmom_laptop_mockup.webp",
-      "/projects/wellmom_real_dashboard.webp",
-      "/projects/wellmom_real_patients.webp",
+      "/projects/wellmom_field_implementation.webp",
     ],
     caseStudy: {
       en: [

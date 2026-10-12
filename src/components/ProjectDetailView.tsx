@@ -4,7 +4,7 @@ import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ProjectItem } from "@/data/portfolioData";
-import { ArrowLeft, ExternalLink, FolderOpen } from "lucide-react";
+import { ArrowLeft, ExternalLink, FolderOpen, Github } from "lucide-react";
 import { ProjectImageCarousel } from "@/components/ProjectImageCarousel";
 
 interface ProjectDetailViewProps {
@@ -141,15 +141,39 @@ export function ProjectDetailView({
                 Project Links
               </span>
               <div className="flex gap-2 pt-1">
-                <button
-                  onClick={() => {
-                    alert("Live demo preview will be linked to your repository deployment.");
-                  }}
-                  className="w-full py-2.5 px-3 rounded-xl bg-[var(--highlight)] text-black hover:opacity-90 font-bold text-xs transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-1.5 shadow-md shadow-[var(--highlight)]/20 cursor-pointer"
-                >
-                  <ExternalLink className="w-3.5 h-3.5" />
-                  Live Demo
-                </button>
+                {project.liveUrl ? (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 py-2.5 px-3 rounded-xl bg-[var(--highlight)] text-black hover:opacity-90 font-bold text-xs transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-1.5 shadow-md shadow-[var(--highlight)]/20 cursor-pointer text-center"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    Live Demo ↗
+                  </a>
+                ) : (
+                  <button
+                    onClick={() => {
+                      alert("Live demo preview will be linked to your repository deployment.");
+                    }}
+                    className="flex-1 py-2.5 px-3 rounded-xl bg-[var(--highlight)] text-black hover:opacity-90 font-bold text-xs transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-1.5 shadow-md shadow-[var(--highlight)]/20 cursor-pointer"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    Live Demo
+                  </button>
+                )}
+
+                {project.repoUrl && (
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-foreground transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center border border-border/60 shrink-0"
+                    title="View Source Repository on GitHub"
+                  >
+                    <Github className="w-4 h-4" />
+                  </a>
+                )}
               </div>
             </div>
           </div>
@@ -174,6 +198,105 @@ export function ProjectDetailView({
               </div>
             </div>
           </div>
+
+          {/* 6b. System Architecture & Engineering Flow (WellMom) */}
+          {project.slug === "wellmom-maternal-health" && (
+            <div className="space-y-6 text-left max-w-3xl mx-auto pt-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/80 pb-4">
+                <h2 className="text-2xl md:text-3xl font-display font-medium text-foreground tracking-tight flex items-center gap-2">
+                  <div className="w-1.5 h-6 bg-[var(--highlight)] rounded-full" />
+                  {lang === "EN" ? "System Architecture & Data Pipeline" : "Arsitektur Sistem & Alur Data"}
+                </h2>
+                <a
+                  href="/projects/wellmom_system_architecture.svg"
+                  download="wellmom_system_architecture.svg"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-mono text-[var(--highlight)] border border-border/60 transition-colors w-fit"
+                >
+                  Download SVG Vector ↗
+                </a>
+              </div>
+
+              <p className="text-foreground/80 font-sans text-sm md:text-base leading-relaxed font-light">
+                {lang === "EN"
+                  ? "Architectural overview connecting wearable IoT biometrics (MQTT), reactive Flutter mobile app, containerized FastAPI backend with Google Gemini AI triage, and real-time clinical monitoring web dashboard for Puskesmas Semurup."
+                  : "Arsitektur sistem menyeluruh yang menghubungkan sensor biometrik IoT wearable (MQTT), aplikasi mobile Flutter reaktif, backend FastAPI berbasis Docker dengan triase Google Gemini AI, serta dashboard web monitoring klinis terpusat untuk Puskesmas Semurup."}
+              </p>
+
+              <div className="space-y-4">
+                <div className="relative rounded-2xl overflow-hidden border border-border/80 shadow-2xl bg-[#090d16] group">
+                  <div className="px-4 py-2 bg-secondary/30 border-b border-border/60 flex items-center justify-between text-xs font-mono text-muted-foreground">
+                    <span>1. High-Level Multi-Tier Cloud Architecture</span>
+                    <a href="/projects/wellmom_system_architecture.svg" download="wellmom_system_architecture.svg" className="text-[var(--highlight)] hover:underline">Download SVG ↗</a>
+                  </div>
+                  <Image
+                    src="/projects/wellmom_system_architecture.png"
+                    alt="WellMom System Architecture & Data Flow Diagram"
+                    width={1920}
+                    height={1080}
+                    className="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.01]"
+                    loading="lazy"
+                  />
+                </div>
+
+                <div className="relative rounded-2xl overflow-hidden border border-border/80 shadow-2xl bg-white group">
+                  <div className="px-4 py-2 bg-slate-100 border-b border-slate-200 flex items-center justify-between text-xs font-mono text-slate-700">
+                    <span className="font-bold">2. ISO Standard Logic Flowchart (Triage & Clinical Decision)</span>
+                    <a href="/projects/wellmom_flowchart_standard.svg" download="wellmom_flowchart_standard.svg" className="text-blue-600 font-bold hover:underline">Download SVG ↗</a>
+                  </div>
+                  <Image
+                    src="/projects/wellmom_flowchart_standard.png"
+                    alt="WellMom ISO Standard Clinical Triage Flowchart"
+                    width={1400}
+                    height={1780}
+                    className="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.01]"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* 6c. Medallion Lakehouse & Data Pipeline Architecture (TechHiring) */}
+          {project.slug === "techhiring-data-lakehouse-intelligence" && (
+            <div className="space-y-6 text-left max-w-3xl mx-auto pt-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/80 pb-4">
+                <h2 className="text-2xl md:text-3xl font-display font-medium text-foreground tracking-tight flex items-center gap-2">
+                  <div className="w-1.5 h-6 bg-[var(--highlight)] rounded-full" />
+                  {lang === "EN" ? "Medallion Lakehouse & Pipeline Architecture" : "Arsitektur Medallion Lakehouse & Pipeline Data"}
+                </h2>
+                <a
+                  href="/projects/techhiring_data_engineering_pipeline.svg"
+                  download="techhiring_data_engineering_pipeline.svg"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-mono text-[var(--highlight)] border border-border/60 transition-colors w-fit"
+                >
+                  Download SVG Vector ↗
+                </a>
+              </div>
+
+              <p className="text-foreground/80 font-sans text-sm md:text-base leading-relaxed font-light">
+                {lang === "EN"
+                  ? "Production-grade Medallion Lakehouse architecture ingesting 5 job portals with Token Bucket rate limiters, DuckDB columnar OLAP engine, dbt-duckdb dimensional star schema modeling, 5-layer automated quality gates (55 assertions), and Blue/Green zero-downtime atomic symlink publishing."
+                  : "Arsitektur Medallion Lakehouse tingkat produksi yang mengalirkan telemetri 5 portal lowongan kerja dengan Token Bucket limiter, engine analitis DuckDB, pemodelan skema bintang dbt-duckdb, 5-layer data quality gates otomatis (55 asersi), serta publikasi Blue/Green zero-downtime via atomic symlink swap."}
+              </p>
+
+              <div className="space-y-4">
+                <div className="relative rounded-2xl overflow-hidden border border-border/80 shadow-2xl bg-white group">
+                  <div className="px-4 py-2 bg-slate-100 border-b border-slate-200 flex items-center justify-between text-xs font-mono text-slate-700">
+                    <span className="font-bold">End-to-End Lakehouse Pipeline (Bronze → Silver → dbt Gold → 5-Layer QA → Blue/Green)</span>
+                    <a href="/projects/techhiring_data_engineering_pipeline.svg" download="techhiring_data_engineering_pipeline.svg" className="text-blue-600 font-bold hover:underline">Download SVG ↗</a>
+                  </div>
+                  <Image
+                    src="/projects/techhiring_data_engineering_pipeline.png"
+                    alt="TechHiring.id Medallion Lakehouse & Data Pipeline Architecture"
+                    width={1920}
+                    height={1080}
+                    className="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.01]"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* 7. More Works (Previous & Next Project Navigation Cards) */}
           <div className="border-t border-border/80 pt-16 mt-16 max-w-3xl mx-auto space-y-8">
