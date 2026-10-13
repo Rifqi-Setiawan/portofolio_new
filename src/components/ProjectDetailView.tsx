@@ -249,7 +249,7 @@ export function ProjectDetailView({
 
           {/* 6c. Medallion Lakehouse & Data Pipeline Architecture (TechHiring) */}
           {project.slug === "techhiring-data-lakehouse-intelligence" && (
-            <div className="space-y-6 text-left max-w-3xl mx-auto pt-4">
+            <div className="space-y-6 text-left max-w-4xl mx-auto pt-4">
               <div className="border-b border-border/80 pb-4">
                 <h2 className="text-2xl md:text-3xl font-display font-medium text-foreground tracking-tight flex items-center gap-2">
                   <div className="w-1.5 h-6 bg-[var(--highlight)] rounded-full" />
@@ -283,7 +283,7 @@ export function ProjectDetailView({
 
           {/* 6d. Medallion Lakehouse & Data Pipeline Architecture (Food Lakehouse) */}
           {project.slug === "national-food-inflation-lakehouse" && (
-            <div className="space-y-6 text-left max-w-3xl mx-auto pt-4">
+            <div className="space-y-6 text-left max-w-4xl mx-auto pt-4">
               <div className="border-b border-border/80 pb-4">
                 <h2 className="text-2xl md:text-3xl font-display font-medium text-foreground tracking-tight flex items-center gap-2">
                   <div className="w-1.5 h-6 bg-[var(--highlight)] rounded-full" />

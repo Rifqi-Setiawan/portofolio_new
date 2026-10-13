@@ -150,6 +150,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     images: [
       "/projects/food_inflation_mockup.webp",
       "/projects/food_inflation_analytics.webp",
+      "/projects/food_inflation_simulation.webp",
     ],
     liveUrl: "https://food.rifqisetiawan.my.id",
     repoUrl: "https://github.com/Rifqi-Setiawan/national-food-lakehouse",
