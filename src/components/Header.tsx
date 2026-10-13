@@ -31,7 +31,7 @@ function HeaderComponent() {
       {showBanner && (
         <div
           data-nosnippet="true"
-          className="w-full bg-gradient-to-r from-[var(--highlight)]/15 via-[var(--highlight)]/30 to-[var(--highlight)]/15 border-b border-[var(--highlight)]/30 text-foreground py-2 px-8 sm:px-10 text-xs sm:text-sm font-medium backdrop-blur-xl flex items-center justify-center relative shadow-sm h-[41px]"
+          className="w-full bg-background/90 bg-gradient-to-r from-[var(--highlight)]/15 via-[var(--highlight)]/30 to-[var(--highlight)]/15 border-b border-[var(--highlight)]/30 text-foreground py-2 px-8 sm:px-10 text-xs sm:text-sm font-medium backdrop-blur-2xl flex items-center justify-center relative shadow-sm h-[41px]"
         >
           <div className="flex items-center justify-center gap-2 text-center w-full max-w-4xl mx-auto">
             <span className="inline-flex items-center gap-1.5 font-medium text-[var(--highlight)] shrink-0 font-display">
@@ -68,7 +68,7 @@ function HeaderComponent() {
       {/* 2. Main Desktop Navbar */}
       <nav
         data-nosnippet="true"
-        className="hidden md:flex w-full border-b border-white/10 bg-black/40 backdrop-blur-md h-20 transition-all duration-300"
+        className="hidden md:flex w-full border-b border-white/10 bg-black/85 backdrop-blur-2xl h-20 transition-all duration-300"
       >
         <div className="container mx-auto px-6 sm:px-8 md:px-12 lg:px-16 xl:px-20 h-full flex items-center justify-between gap-4">
           {/* Brand Logo on Left */}
