@@ -322,14 +322,9 @@ export const AWARDS: AwardItem[] = [
   { id: "a-2", title: "1st Place – ADIKARA Innovation Division", issuer: "ADIKARA National Competition", type: "Award", year: "2025" },
   { id: "a-3", title: "1st Place in Digiwar #1 Computer Vision", issuer: "Digiwar Hackathon", type: "Award", year: "2025" },
   { id: "c-1", title: "Associate Data Scientist", issuer: "Badan Nasional Sertifikasi Profesi (BNSP)", type: "Certification", year: "2026" },
-  { id: "c-2", title: "Data Science", issuer: "Digital Skola", type: "Certification", year: "2026" },
+  { id: "c-2", title: "Associate Data Engineer in SQL", issuer: "DataCamp", type: "Certification", year: "2026" },
   { id: "c-3", title: "Data Analyst Associate", issuer: "DataCamp", type: "Certification", year: "2026" },
-  { id: "c-4", title: "Memulai Pemrograman dengan Python", issuer: "Dicoding Indonesia", type: "Certification", year: "2026" },
-  { id: "c-5", title: "Belajar Dasar AI", issuer: "Dicoding Indonesia", type: "Certification", year: "2026" },
-  { id: "c-6", title: "Belajar Dasar Git dengan GitHub", issuer: "Dicoding Indonesia", type: "Certification", year: "2026" },
-  { id: "c-7", title: "Belajar Dasar Pemrograman Web", issuer: "Dicoding Indonesia", type: "Certification", year: "2025" },
-  { id: "c-8", title: "Digital Marketing", issuer: "Badan Nasional Sertifikasi Profesi (BNSP)", type: "Certification", year: "2025" },
-  { id: "c-9", title: "Microsoft Office Specialist (MOS)", issuer: "Microsoft", type: "Certification", year: "2024" }
+  { id: "c-4", title: "Data Science", issuer: "Digital Skola", type: "Certification", year: "2026" },
 ];
 
 export const FAQS: FaqItem[] = [
