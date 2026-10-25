@@ -284,6 +284,38 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
         "Mempertahankan rekam jejak audit komprehensif dan silsilah data temporal pada data historis harga pangan dan volume pasokan komoditas."
       ]
     }
+  },
+  {
+    id: "proj-partpilot",
+    slug: "partpilot",
+    title: "PartPilot",
+    role: "BACKEND & DATA LAYER CONTRIBUTOR",
+    year: "2026",
+    category: "Full-Stack & AI Engineering",
+    description: "A collaborative spare-parts sourcing prototype built for ITB Agentic AI Hackathon 2026 with web UI by Hilmi Musyafa. Implements backend decision support for five-warehouse inventory checks, vendor simulation, and deterministic recovery costs.",
+    technologies: ["Python", "FastAPI", "PostgreSQL", "Next.js (integration)", "WhatsApp"],
+    featured: false,
+    accentBg: "rgb(240, 249, 245)",
+    image: "/projects/partpilot-flow-id.png",
+    images: [
+      "/projects/partpilot-flow-id.png",
+      "/projects/partpilot-legend-id.png"
+    ],
+    repoUrl: "https://github.com/Rifqi-Setiawan/partpilot",
+    caseStudy: {
+      en: [
+        "Contributed backend and data engineering to a team hackathon prototype (ITB Agentic AI Hackathon 2026), integrating backend services with the web UI built by Hilmi Musyafa.",
+        "Designed the PostgreSQL schema, bearing knowledge bundle, warehouse naming rules, and description-based matching for spare-part identification.",
+        "Implemented five-warehouse demo inventory checks, live vendor comparison with one-round negotiation, and optional WhatsApp sourcing with QR session restore.",
+        "Modeled deterministic recovery-cost calculations and approved demo purchase-order PDFs, using synthetic data and a vendor simulator without production or financial transactions."
+      ],
+      id: [
+        "Berkontribusi pada backend dan lapisan data dalam proyek prototipe tim ITB Agentic AI Hackathon 2026, mengintegrasikan layanan backend dengan web UI yang dibangun oleh Hilmi Musyafa.",
+        "Merancang skema PostgreSQL, pustaka pengetahuan bearing, aturan penamaan gudang, serta pencocokan suku cadang berbasis deskripsi.",
+        "Membangun alur demo inventaris lima gudang, komparasi vendor dengan negosiasi satu putaran, serta pencarian vendor via simulator dan WhatsApp opsional berbasis sesi QR.",
+        "Memodelkan kalkulasi biaya pemulihan deterministik dan pembuatan demo PDF purchase order (PO), berbasis data sintetis tanpa transaksi keuangan atau penggunaan produksi riil."
+      ]
+    }
   }
 ];
 

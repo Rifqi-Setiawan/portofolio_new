@@ -315,6 +315,90 @@ export function ProjectDetailView({
             </div>
           )}
 
+          {/* 6e. Workflow & Demo Boundaries (PartPilot) */}
+          {project.slug === "partpilot" && (
+            <div className="space-y-6 text-left max-w-4xl mx-auto pt-4">
+              <div className="border-b border-border/80 pb-4">
+                <h2 className="text-2xl md:text-3xl font-display font-medium text-foreground tracking-tight flex items-center gap-2">
+                  <div className="w-1.5 h-6 bg-[var(--highlight)] rounded-full" />
+                  {lang === "EN" ? "Workflow & Demo Boundaries" : "Alur & Batas Demo"}
+                </h2>
+              </div>
+
+              <p className="text-foreground/80 font-sans text-sm md:text-base leading-relaxed font-light">
+                {lang === "EN"
+                  ? "Operational decision workflow and supporting data/tool architecture for the PartPilot hackathon prototype. Diagrams illustrate the end-to-end decision logic and technical annotations developed for ITB Agentic AI Hackathon 2026, operating in a bounded demo environment with synthetic stock/pricing and no physical stock transfers or financial procurement."
+                  : "Alur keputusan operasional serta arsitektur data dan alat pendukung untuk prototipe hackathon PartPilot. Diagram menggambarkan logika keputusan menyeluruh dan anotasi teknis yang dikembangkan untuk ITB Agentic AI Hackathon 2026, beroperasi dalam batasan demo dengan data stok/harga sintetis tanpa perpindahan fisik persediaan atau pembelian riil."}
+              </p>
+
+              <div className="space-y-6">
+                {/* 1. Alur PartPilot */}
+                <div className="relative rounded-2xl overflow-hidden border border-border/80 shadow-2xl bg-white group">
+                  <div className="px-4 py-2.5 bg-slate-100 border-b border-slate-200 text-xs font-mono text-slate-700 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                    <span className="font-bold">
+                      {lang === "EN" ? "1. Primary Operational Workflow (Technician Input to Manager Decision)" : "1. Alur Operasional Utama (Input Teknisi hingga Keputusan Manajer)"}
+                    </span>
+                    <a
+                      href="/projects/partpilot-flow-id.png"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[11px] text-blue-600 hover:text-blue-800 underline font-sans shrink-0"
+                    >
+                      {lang === "EN" ? "View Full-Size PNG ↗" : "Lihat Ukuran Penuh ↗"}
+                    </a>
+                  </div>
+                  <div className="p-2 sm:p-4 bg-white flex justify-center">
+                    <Image
+                      src="/projects/partpilot-flow-id.png"
+                      alt="PartPilot Operational Workflow Diagram (Alur PartPilot)"
+                      width={3600}
+                      height={2025}
+                      className="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.01]"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="px-4 py-2.5 bg-slate-50 border-t border-slate-200 text-xs text-slate-600 font-sans">
+                    {lang === "EN"
+                      ? "Caption: Decision tree tracing technician reporting, optional reading tool analysis, work order confirmation, warehouse-specific identification, clarification loops, origin stock validation (skipping vendor quote requests when sufficient), deterministic costing, and manager demo PO selection."
+                      : "Keterangan: Diagram alur menelusuri pelaporan teknisi, analisis alat baca opsional, konfirmasi perintah kerja, identifikasi barang per gudang, siklus klarifikasi, validasi stok gudang asal (melewati permintaan harga vendor jika cukup), perhitungan biaya deterministik, dan keputusan demo PO manajer."}
+                  </div>
+                </div>
+
+                {/* 2. Data dan Alat */}
+                <div className="relative rounded-2xl overflow-hidden border border-border/80 shadow-2xl bg-white group">
+                  <div className="px-4 py-2.5 bg-slate-100 border-b border-slate-200 text-xs font-mono text-slate-700 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                    <span className="font-bold">
+                      {lang === "EN" ? "2. Data & Tools Reference (Annotations [A] - [D])" : "2. Referensi Data & Alat (Anotasi [A] - [D])"}
+                    </span>
+                    <a
+                      href="/projects/partpilot-legend-id.png"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[11px] text-blue-600 hover:text-blue-800 underline font-sans shrink-0"
+                    >
+                      {lang === "EN" ? "View Full-Size PNG ↗" : "Lihat Ukuran Penuh ↗"}
+                    </a>
+                  </div>
+                  <div className="p-2 sm:p-4 bg-white flex justify-center">
+                    <Image
+                      src="/projects/partpilot-legend-id.png"
+                      alt="PartPilot Data and Tools Reference Diagram (Data dan Alat PartPilot)"
+                      width={3600}
+                      height={2025}
+                      className="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.01]"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="px-4 py-2.5 bg-slate-50 border-t border-slate-200 text-xs text-slate-600 font-sans">
+                    {lang === "EN"
+                      ? "Caption: Engineering annotations mapping diagnostic tools [A], Markdown naming rules & PostgreSQL catalog validation [B], warehouse priority checking, quotation simulator & optional WhatsApp channel [C], and deterministic Decimal cost modeling with ReportLab demo PO PDF generation [D]."
+                      : "Keterangan: Anotasi teknis memetakan alat analisis diagnostik [A], aturan penamaan Markdown & validasi katalog PostgreSQL [B], prioritas gudang asal, simulator penawaran & saluran WhatsApp opsional [C], serta pemodelan biaya Decimal deterministik dengan pembuatan PDF PO demo ReportLab [D]."}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* 7. More Works (Previous & Next Project Navigation Cards) */}
           <div className="border-t border-border/80 pt-16 mt-16 max-w-3xl mx-auto space-y-8">
             <h3 className="text-xl md:text-2xl font-display font-medium text-center text-foreground tracking-tight">
