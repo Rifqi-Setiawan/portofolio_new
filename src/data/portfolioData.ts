@@ -48,9 +48,9 @@ export const PERSONAL_INFO = {
   name: "Muhammad Rifqi Setiawan",
   shortName: "Rifqi",
   handle: "@rifqistwn",
-  title: "Data Engineer · Software Engineer · Data Analyst",
-  tagline: "Turning complex data into actionable insights & engineering ideas into scalable digital solutions.",
-  bio: "Turning complex data into strategic insight and engineering bold ideas into high-performance digital solutions. Experienced in building Medallion lakehouse pipelines, RESTful microservices, and AI-driven automation using Python, SQL, DuckDB, PostgreSQL, and FastAPI.",
+  title: "Software Engineer & AI Engineer",
+  tagline: "Backend engineering. Applied AI. Practical software.",
+  bio: "I’m Rifqi, a software engineer focused on backend systems and AI-powered applications. I build APIs, data workflows, and web applications with Python, FastAPI, PostgreSQL, and Next.js—connecting AI capabilities with the software people actually use.",
   email: "rifqis232@gmail.com",
   status: "Online",
   socials: [
@@ -178,8 +178,8 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     role: "FULL-STACK DEVELOPER & AI CHATBOT",
     year: "2026",
     category: "Full-Stack & AI Engineering",
-    description: "An early-risk screening system for pregnant women in Hamparan Pugu Village, Kerinci, Jambi. Combines wearable vital-sign monitoring, an AI-assisted mobile application, and a centralized web dashboard connecting maternal health data with local Puskesmas.",
-    technologies: ["Flutter", "FastAPI", "Next.js", "Node.js", "PostgreSQL", "Docker"],
+    description: "An early-risk screening system for pregnant women in Hamparan Pugu Village, Kerinci, Jambi. Combines digital vital-sign self-monitoring, an AI-assisted mobile application, and a centralized web dashboard connecting maternal health data with local Puskesmas.",
+    technologies: ["Flutter", "FastAPI", "Next.js", "PostgreSQL", "Docker", "Gemini AI"],
     featured: true,
     accentBg: "rgb(245, 248, 253)",
     image: "/projects/wellmom_ecosystem_mockup.webp",
@@ -189,17 +189,17 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     ],
     caseStudy: {
       en: [
-        "Architected an end-to-end maternal health screening platform connecting wearable vital-sign hardware with a cross-platform mobile app and hospital dashboard.",
+        "Architected an end-to-end maternal health screening platform connecting digital vital-sign self-monitoring with a cross-platform mobile app and Puskesmas dashboard.",
         "Facilitated remote vital-sign tracking and proactive risk stratification for pregnant mothers facing transportation barriers in Kerinci, Jambi.",
-        "Engineered real-time data ingestion and alert synchronization pipelines between patient field apps and Puskesmas health workers.",
-        "Integrated AI chatbot assistant for automated triage consultation, maternal guidance, and immediate emergency notification routing.",
+        "Engineered real-time data validation, rule-based triage, and alert synchronization pipelines between patient field apps and Puskesmas health workers.",
+        "Integrated Google Gemini AI assistant for maternal health consultation, triage guidance, and immediate emergency notification routing.",
         "Developed using Flutter for mobile, Next.js for central clinical dashboard, and high-performance FastAPI/PostgreSQL containerized on Docker."
       ],
       id: [
-        "Merancang platform penapisan kesehatan ibu hamil end-to-end yang menghubungkan perangkat monitor wearable dengan aplikasi mobile dan dashboard rumah sakit.",
+        "Merancang platform penapisan kesehatan ibu hamil end-to-end yang menghubungkan pemantauan tanda vital mandiri dengan aplikasi mobile dan dashboard Puskesmas.",
         "Memfasilitasi pemantauan tanda vital jarak jauh dan penapisan risiko proaktif bagi ibu hamil dengan kendala akses transportasi di Kerinci, Jambi.",
-        "Merekayasa pipeline sinkronisasi data real-time dan notifikasi darurat antara aplikasi pasien di lapangan dan tenaga medis Puskesmas.",
-        "Mengintegrasikan asisten chatbot AI untuk konsultasi triase otomatis, panduan kehamilan, dan perutean peringatan darurat seketika.",
+        "Merekayasa pipeline validasi data real-time, triase klinis deterministik, dan notifikasi darurat antara aplikasi pasien di lapangan dan tenaga medis Puskesmas.",
+        "Mengintegrasikan asisten chatbot Google Gemini AI untuk panduan kehamilan, triase klinis, dan perutean peringatan darurat seketika.",
         "Dikembangkan menggunakan Flutter untuk mobile, Next.js untuk dashboard klinis Puskesmas, serta backend FastAPI dan PostgreSQL di atas Docker."
       ]
     }

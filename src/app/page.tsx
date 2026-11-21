@@ -33,9 +33,9 @@ export default function HomePage() {
 
             {/* Giant Headline */}
             <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-[4.75rem] xl:text-[5.25rem] 2xl:text-8xl font-display font-medium text-foreground tracking-[-0.035em] leading-[1.04] max-w-5xl xl:max-w-6xl select-none">
-              Turning data into insight &amp; engineering ideas into{" "}
+              Building software that works.{" "}
               <span className="text-[var(--highlight)] drop-shadow-sm inline-block hover:scale-[1.02] transition-transform duration-300 origin-left">
-                digital solutions
+                Making AI useful
               </span>
               .
             </h1>
@@ -92,7 +92,7 @@ export default function HomePage() {
                   Featured <br /> Projects
                 </>
               }
-              subtitle="A curated selection showcasing my expertise and the achieved results."
+              subtitle="Selected projects in backend development, web applications, and applied AI."
             />
 
             <Link
@@ -125,7 +125,7 @@ export default function HomePage() {
                 My <span className="text-[var(--highlight)]">Experience</span>
               </>
             }
-            subtitle="A timeline of my professional journey, highlighting key roles and contributions in the tech industry."
+            subtitle="The teams I’ve worked with, the systems I’ve contributed to, and what I’ve learned along the way."
             align="center"
           />
 

@@ -23,15 +23,15 @@ function FooterComponent() {
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--highlight)]" />
               </span>
               <span className="font-display font-medium tracking-wide">
-                AVAILABLE FOR NEW PROJECTS
+                OPEN TO ENGINEERING OPPORTUNITIES
               </span>
             </div>
 
             {/* Huge Headline */}
             <h2 className="text-5xl sm:text-6xl md:text-7xl lg:text-9xl font-display font-medium tracking-tighter mb-10 md:mb-12 leading-[0.9] text-foreground">
-              Let's work <br />
+              Let’s build <br />
               <span className="text-muted-foreground group-hover:text-[var(--highlight)] transition-colors duration-500">
-                together.
+                useful software.
               </span>
             </h2>
 
@@ -41,7 +41,7 @@ function FooterComponent() {
               prefetch={true}
               className="inline-flex items-center gap-3 px-8 md:px-12 py-4 md:py-6 rounded-full bg-[var(--highlight)] text-black font-semibold text-base sm:text-lg md:text-xl shadow-[0_0_20px_-5px_var(--highlight)] hover:shadow-[0_0_35px_-5px_var(--highlight)] hover:scale-105 active:scale-95 transition-all duration-300"
             >
-              Start a Project
+              Get in Touch
               <ArrowUpRight className="w-5 h-5 sm:w-6 sm:h-6" />
             </Link>
           </div>

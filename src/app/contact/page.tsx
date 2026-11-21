@@ -33,8 +33,8 @@ export default function ContactPage() {
         <div className="lg:col-span-7 flex flex-col gap-8">
           <SectionHeader
             badge="Get in Touch"
-            title="Let's start a project together."
-            subtitle="Fill out the form below and I'll get back to you within 24 hours."
+            title="Let’s build useful software."
+            subtitle="Open to software engineering and AI engineering opportunities. Let’s talk about what your team is building."
           />
 
           {submitted ? (
@@ -141,8 +141,8 @@ export default function ContactPage() {
                 {PERSONAL_INFO.name}
               </h2>
               <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mt-3">
-                My inbox is always open. Whether you have a project in mind, want to discuss a data
-                engineering architecture, or just want to say hi, I would love to hear from you.
+                If your team is building backend services, web products, or AI-powered applications,
+                I’d love to talk. I’m open to engineering opportunities and project collaborations.
               </p>
             </div>
 

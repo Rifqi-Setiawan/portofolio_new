@@ -211,8 +211,8 @@ export function ProjectDetailView({
 
               <p className="text-foreground/80 font-sans text-sm md:text-base leading-relaxed font-light">
                 {lang === "EN"
-                  ? "Architectural overview connecting wearable IoT biometrics (MQTT), reactive Flutter mobile app, containerized FastAPI backend with Google Gemini AI triage, and real-time clinical monitoring web dashboard for Puskesmas Semurup."
-                  : "Arsitektur sistem menyeluruh yang menghubungkan sensor biometrik IoT wearable (MQTT), aplikasi mobile Flutter reaktif, backend FastAPI berbasis Docker dengan triase Google Gemini AI, serta dashboard web monitoring klinis terpusat untuk Puskesmas Semurup."}
+                  ? "Architectural overview connecting digital vital-sign self-monitoring, reactive Flutter mobile app, containerized FastAPI backend with clinical triage logic & Google Gemini AI assistant, and real-time clinical monitoring web dashboard for Puskesmas Semurup."
+                  : "Arsitektur sistem menyeluruh yang menghubungkan pemantauan tanda vital mandiri, aplikasi mobile Flutter reaktif, backend FastAPI berbasis Docker dengan logika triase klinis & asisten Google Gemini AI, serta dashboard web monitoring klinis terpusat untuk Puskesmas Semurup."}
               </p>
 
               <div className="space-y-4">

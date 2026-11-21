@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" style="background:#ffffff;">
   <defs>
-    <!-- Arrow Marker -->
+    <!-- Arrow Markers -->
     <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7" />
     </marker>
@@ -35,7 +35,7 @@
       <stop offset="100%" stop-color="#0284c7" />
     </linearGradient>
 
-    <linearGradient id="mqttGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="triageGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#dc2626" />
       <stop offset="100%" stop-color="#991b1b" />
     </linearGradient>
@@ -56,10 +56,13 @@
     .flow-line-dashed { fill: none; stroke: #0284c7; stroke-width: 1.8; stroke-dasharray: 6,6; stroke-linecap: round; stroke-linejoin: round; }
   </style>
 
+  <!-- 1. Pure Solid White Canvas Background -->
+  <rect width="1920" height="1080" fill="#ffffff" />
+
   <!-- ================= TOP HEADER ================= -->
   <g transform="translate(80, 50)">
     <text x="0" y="0" class="title-main">WellMom — Production System Architecture &amp; Data Pipeline</text>
-    <text x="0" y="24" class="title-sub">Authentic Implementation Architecture: Flutter App, Next.js 16 Web Portal, IoT Sensors (MQTT), Containerized FastAPI, Google Gemini AI &amp; PostgreSQL</text>
+    <text x="0" y="24" class="title-sub">Authentic Implementation Architecture: Flutter Mobile App, Next.js 16 Web Portal, Digital Vital Self-Check, Containerized FastAPI, Google Gemini AI &amp; PostgreSQL</text>
   </g>
 
   <!-- ================= EXTERNAL CLIENTS & SENSING (LEFT) ================= -->
@@ -96,13 +99,13 @@
     <text x="45" y="114" class="node-sub">Next.js 16 (Puskesmas Desk)</text>
   </g>
 
-  <!-- 4. IoT Health Sensors (Physical Devices) -->
+  <!-- 4. Digital Tensimeter & Health Kit (Physical Device) -->
   <g transform="translate(75, 860)">
     <rect x="22" y="20" width="46" height="46" rx="10" fill="#f8fafc" stroke="#10b981" stroke-width="2" filter="url(#softShadow)" />
     <circle cx="45" cy="43" r="14" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5" />
     <path d="M 37 43 L 42 43 L 44 37 L 46 49 L 48 43 L 53 43" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-    <text x="45" y="94" class="node-title">IoT Sensors</text>
-    <text x="45" y="110" class="node-sub">Wrist BP &amp; Temp Puck</text>
+    <text x="45" y="94" class="node-title">Digital Tensimeter</text>
+    <text x="45" y="110" class="node-sub">Vital Sign Self-Check</text>
   </g>
 
   <!-- 5. Top External JWT Auth Middleware -->
@@ -127,18 +130,10 @@
   <!-- ================= SERVER & CLUSTER PERIMETER (LINUX VPS + DOCKER) ================= -->
   <!-- Outer Dashed Line Boundary -->
   <rect x="290" y="260" width="1550" height="630" rx="16" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="8,8" />
-  
-  <!-- Server Environment Badge in Bottom Right -->
-  <g transform="translate(1600, 835)">
-    <rect x="0" y="0" width="215" height="36" rx="6" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.2" />
-    <rect x="10" y="8" width="20" height="20" rx="3" fill="#0284c7" />
-    <circle cx="20" cy="18" r="4" fill="#ffffff" />
-    <text x="38" y="23" font-family="Segoe UI, sans-serif" font-weight="600" font-size="12" fill="#0284c7">Linux VPS (Docker Engine)</text>
-  </g>
 
   <!-- ================= INGRESS & REVERSE PROXY ================= -->
 
-  <!-- Nginx / Caddy Reverse Proxy & SSL -->
+  <!-- Nginx Reverse Proxy & SSL -->
   <g transform="translate(340, 420)">
     <rect x="15" y="15" width="60" height="60" rx="10" fill="url(#dockerGrad)" filter="url(#softShadow)" />
     <!-- Proxy Ingress Icon -->
@@ -151,7 +146,7 @@
     <text x="45" y="127" class="node-sub">Nginx / Port 80, 443</text>
   </g>
 
-  <!-- Next.js Static Asset Ingress -->
+  <!-- Next.js Static Web Container -->
   <g transform="translate(340, 630)">
     <rect x="15" y="15" width="60" height="60" rx="10" fill="#0f172a" filter="url(#softShadow)" />
     <!-- Next.js N Icon -->
@@ -163,12 +158,18 @@
 
   <!-- ================= SUB-CONTAINER 1: BACKEND APPLICATION SERVICES ================= -->
   <!-- Gray Box Container -->
-  <rect x="520" y="290" width="700" height="570" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+  <rect x="520" y="290" width="700" height="530" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
   <text x="545" y="322" class="tier-title">Application services tier (Docker containers)</text>
 
-  <!-- Docker Container Box for Core Web & WS Hub -->
+  <!-- Docker Container Window Box for Core Web & WS Hub -->
   <rect x="545" y="360" width="310" height="230" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
-  <text x="560" y="385" font-family="Segoe UI, sans-serif" font-weight="600" font-size="12" fill="#64748b">Container: wellmom_backend</text>
+  <rect x="545" y="360" width="310" height="28" rx="8" fill="#f1f5f9" />
+  <rect x="545" y="380" width="310" height="8" fill="#f1f5f9" />
+  <line x1="545" y1="388" x2="855" y2="388" stroke="#e2e8f0" stroke-width="1" />
+  <circle cx="562" cy="374" r="3.5" fill="#ef4444" />
+  <circle cx="574" cy="374" r="3.5" fill="#f59e0b" />
+  <circle cx="586" cy="374" r="3.5" fill="#10b981" />
+  <text x="598" y="378" font-family="Segoe UI, sans-serif" font-weight="600" font-size="11.5" fill="#475569">Container: wellmom_backend</text>
 
   <!-- Web App (FastAPI REST Engine) -->
   <g transform="translate(565, 410)">
@@ -192,15 +193,14 @@
     <text x="38" y="118" class="node-sub">Bidirectional Live Chat</text>
   </g>
 
-  <!-- MQTT Ingestion Broker (IoT Telemetry Receiver) -->
+  <!-- Clinical Triage Engine (Early Warning System) -->
   <g transform="translate(565, 665)">
-    <rect x="10" y="10" width="56" height="56" rx="8" fill="url(#mqttGrad)" filter="url(#softShadow)" />
-    <!-- MQTT Signal Broadcast Icon -->
-    <circle cx="38" cy="46" r="4" fill="#ffffff" />
-    <path d="M 30 38 C 34 34 42 34 46 38" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
-    <path d="M 24 30 C 32 22 44 22 52 30" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
-    <text x="38" y="86" class="node-title">MQTT Broker</text>
-    <text x="38" y="102" class="node-sub">IoT Telemetry Ingest</text>
+    <rect x="10" y="10" width="56" height="56" rx="8" fill="url(#triageGrad)" filter="url(#softShadow)" />
+    <!-- Clinical Shield & Vital Pulse Icon -->
+    <path d="M 38 22 L 49 27 L 49 37 C 49 46 38 51 38 51 C 38 51 27 46 27 37 L 27 27 Z" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" />
+    <path d="M 31 37 L 35 37 L 37 32 L 39 42 L 41 35 L 43 37 L 45 37" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="38" y="86" class="node-title">Clinical Triage</text>
+    <text x="38" y="102" class="node-sub">Rule-Based EWS</text>
   </g>
 
   <!-- Firebase Cloud Messaging (FCM Service) -->
@@ -225,7 +225,7 @@
 
   <!-- ================= SUB-CONTAINER 2: DATA STORAGE & PERSISTENCE ================= -->
   <!-- Gray Box Container -->
-  <rect x="1260" y="290" width="540" height="570" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+  <rect x="1260" y="290" width="540" height="530" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
   <text x="1285" y="322" class="tier-title">Data storage &amp; file repository tier</text>
 
   <!-- 1. Local VPS Uploads / Medical Attachments -->
@@ -239,7 +239,13 @@
 
   <!-- 2. Relational & Spatial Database Sub-box -->
   <rect x="1460" y="360" width="310" height="240" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
-  <text x="1475" y="385" font-family="Segoe UI, sans-serif" font-weight="600" font-size="12" fill="#64748b">PostgreSQL Relational Cluster</text>
+  <rect x="1460" y="360" width="310" height="28" rx="8" fill="#f1f5f9" />
+  <rect x="1460" y="380" width="310" height="8" fill="#f1f5f9" />
+  <line x1="1460" y1="388" x2="1770" y2="388" stroke="#e2e8f0" stroke-width="1" />
+  <circle cx="1477" cy="374" r="3.5" fill="#ef4444" />
+  <circle cx="1489" cy="374" r="3.5" fill="#f59e0b" />
+  <circle cx="1501" cy="374" r="3.5" fill="#10b981" />
+  <text x="1513" y="378" font-family="Segoe UI, sans-serif" font-weight="600" font-size="11.5" fill="#475569">PostgreSQL Relational Cluster</text>
 
   <!-- PostgreSQL Database Container -->
   <g transform="translate(1490, 420)">
@@ -280,88 +286,101 @@
   <path d="M 165 770 L 210 770 L 210 470" class="flow-line" />
   <path d="M 165 910 L 230 910 L 230 470" class="flow-line" />
   <path d="M 165 470 L 340 470" class="flow-line" marker-end="url(#arrowBlue)" />
+  <g transform="translate(252, 470)">
+    <rect x="-42" y="-10" width="84" height="20" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+    <text x="0" y="4" class="conn-label" text-anchor="middle">HTTPS Ingress</text>
+  </g>
 
   <!-- Flow 2: JWT Auth Check (Proxy <-> JWT Middleware) -->
   <path d="M 385 420 L 385 240" class="flow-line-dashed" marker-end="url(#arrowDashed)" />
-  <g transform="translate(395, 320)">
-    <rect x="-4" y="-12" width="94" height="18" rx="4" fill="#ffffff" />
-    <text x="0" y="0" class="conn-label">JWT Token Verify</text>
+  <g transform="translate(385, 330)">
+    <rect x="-55" y="-10" width="110" height="20" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+    <text x="0" y="4" class="conn-label" text-anchor="middle">JWT Token Verify</text>
   </g>
 
-  <!-- Flow 3: DNS Lookup (Proxy <-> DNS Host) -->
-  <path d="M 385 540 L 385 910" class="flow-line-dashed" marker-end="url(#arrowDashed)" />
-  <g transform="translate(395, 800)">
-    <rect x="-4" y="-12" width="76" height="18" rx="4" fill="#ffffff" />
-    <text x="0" y="0" class="conn-label">DNS lookup</text>
+  <!-- Flow 3: DNS Lookup (Proxy <-> DNS Host, routed safely around Next.js container) -->
+  <path d="M 365 915 L 315 915 L 315 470 L 340 470" class="flow-line-dashed" marker-end="url(#arrowDashed)" />
+  <g transform="translate(315, 835)">
+    <rect x="-44" y="-10" width="88" height="20" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+    <text x="0" y="4" class="conn-label" text-anchor="middle">DNS Lookup</text>
   </g>
 
   <!-- Flow 4: Proxy -> Next.js Static Web -->
   <path d="M 385 510 L 385 630" class="flow-line" marker-end="url(#arrowBlue)" />
-  <g transform="translate(395, 580)">
-    <rect x="-4" y="-12" width="90" height="18" rx="4" fill="#ffffff" />
-    <text x="0" y="0" class="conn-label">Web Portal (:3000)</text>
+  <g transform="translate(385, 570)">
+    <rect x="-56" y="-10" width="112" height="20" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+    <text x="0" y="4" class="conn-label" text-anchor="middle">Web Portal (:3000)</text>
   </g>
 
   <!-- Flow 5: Proxy -> FastAPI REST Core -->
   <path d="M 425 450 L 575 450" class="flow-line" marker-end="url(#arrowBlue)" />
-  <g transform="translate(450, 440)">
-    <rect x="-4" y="-12" width="85" height="18" rx="4" fill="#ffffff" />
-    <text x="0" y="0" class="conn-label">REST API (:8000)</text>
+  <g transform="translate(500, 450)">
+    <rect x="-52" y="-10" width="104" height="20" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+    <text x="0" y="4" class="conn-label" text-anchor="middle">REST API (:8000)</text>
   </g>
 
-  <!-- Flow 6: Proxy -> WebSocket Hub (Routed cleanly above Web App) -->
-  <path d="M 425 430 L 480 430 L 480 345 L 755 345 L 755 410" class="flow-line" marker-end="url(#arrowBlue)" />
-  <g transform="translate(520, 340)">
-    <rect x="-6" y="-12" width="112" height="18" rx="4" fill="#f8fafc" />
-    <text x="0" y="0" class="conn-label">WebSocket stream</text>
+  <!-- Flow 6: Proxy -> WebSocket Hub (Routed cleanly in open space above wellmom_backend) -->
+  <path d="M 425 430 L 460 430 L 460 338 L 760 338 L 760 410" class="flow-line" marker-end="url(#arrowBlue)" />
+  <g transform="translate(650, 338)">
+    <rect x="-58" y="-10" width="116" height="20" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+    <text x="0" y="4" class="conn-label" text-anchor="middle">WebSocket Stream</text>
   </g>
 
-  <!-- Flow 7: IoT Telemetry via MQTT Broker -> FastAPI Ingestion -->
-  <path d="M 621 665 L 621 590" class="flow-line" marker-end="url(#arrowBlue)" />
-  <g transform="translate(635, 625)">
-    <rect x="-4" y="-12" width="92" height="18" rx="4" fill="#f8fafc" />
-    <text x="0" y="0" class="conn-label">MQTT Telemetry</text>
+  <!-- Flow 7: FastAPI Core <-> Clinical Triage Engine -->
+  <path d="M 621 590 L 621 665" class="flow-line" marker-end="url(#arrowBlue)" />
+  <g transform="translate(621, 628)">
+    <rect x="-44" y="-10" width="88" height="20" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+    <text x="0" y="4" class="conn-label" text-anchor="middle">Triage Rules</text>
   </g>
 
   <!-- Flow 8: FastAPI -> Firebase FCM (Push Alert Dispatch) -->
-  <path d="M 755 590 L 755 665" class="flow-line" marker-end="url(#arrowBlue)" />
-  <g transform="translate(768, 625)">
-    <rect x="-4" y="-12" width="92" height="18" rx="4" fill="#f8fafc" />
-    <text x="0" y="0" class="conn-label">FCM Notification</text>
+  <path d="M 768 590 L 768 665" class="flow-line" marker-end="url(#arrowBlue)" />
+  <g transform="translate(768, 628)">
+    <rect x="-55" y="-10" width="110" height="20" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+    <text x="0" y="4" class="conn-label" text-anchor="middle">FCM Notification</text>
   </g>
 
   <!-- Flow 9: FastAPI & Worker -> Google Gemini API (AI Consultation & Triage) -->
-  <path d="M 855 520 L 1010 520 L 1010 665" class="flow-line" marker-end="url(#arrowBlue)" />
-  <g transform="translate(880, 510)">
-    <rect x="-4" y="-12" width="112" height="18" rx="4" fill="#f8fafc" />
-    <text x="0" y="0" class="conn-label">Gemini AI Prompt</text>
+  <path d="M 855 520 L 1008 520 L 1008 665" class="flow-line" marker-end="url(#arrowBlue)" />
+  <g transform="translate(930, 520)">
+    <rect x="-56" y="-10" width="112" height="20" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+    <text x="0" y="4" class="conn-label" text-anchor="middle">Gemini AI Prompt</text>
   </g>
 
   <!-- Flow 10: FastAPI -> Local File Uploads (/app/uploads) -->
   <path d="M 855 418 L 1310 418" class="flow-line" marker-end="url(#arrowBlue)" />
-  <g transform="translate(980, 408)">
-    <rect x="-6" y="-12" width="105" height="18" rx="4" fill="#ffffff" />
-    <text x="0" y="0" class="conn-label">Uploads Storage</text>
+  <g transform="translate(1040, 418)">
+    <rect x="-55" y="-10" width="110" height="20" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+    <text x="0" y="4" class="conn-label" text-anchor="middle">Uploads Storage</text>
   </g>
 
   <!-- Flow 11: FastAPI -> PostgreSQL Database (SQLAlchemy Transactions) -->
   <path d="M 855 455 L 1490 455" class="flow-line" marker-end="url(#arrowBlue)" />
-  <g transform="translate(980, 445)">
-    <rect x="-6" y="-12" width="180" height="18" rx="4" fill="#ffffff" />
-    <text x="0" y="0" class="conn-label">SQL Transactions (Read/Write)</text>
+  <g transform="translate(1070, 455)">
+    <rect x="-95" y="-10" width="190" height="20" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+    <text x="0" y="4" class="conn-label" text-anchor="middle">SQL Transactions (Read/Write)</text>
   </g>
 
   <!-- Flow 12: Gemini AI & Notifications -> PostgreSQL (Audit & Records) -->
   <path d="M 1045 700 L 1430 700 L 1430 475 L 1490 475" class="flow-line" marker-end="url(#arrowBlue)" />
-  <g transform="translate(1100, 690)">
-    <rect x="-6" y="-12" width="135" height="18" rx="4" fill="#f8fafc" />
-    <text x="0" y="0" class="conn-label">AI Triage &amp; Risk Audit Log</text>
+  <g transform="translate(1235, 700)">
+    <rect x="-82" y="-10" width="164" height="20" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+    <text x="0" y="4" class="conn-label" text-anchor="middle">AI Triage &amp; Risk Audit Log</text>
   </g>
 
   <!-- Flow 13: PostgreSQL -> Forum & Audit Log Module -->
-  <path d="M 1525 570 L 1525 680" class="flow-line-dashed" marker-end="url(#arrowDashed)" />
+  <path d="M 1525 600 L 1525 680" class="flow-line-dashed" marker-end="url(#arrowDashed)" />
 
   <!-- Flow 14: Spatial GeoJSON -> GIS Map Integration -->
-  <path d="M 1680 570 L 1680 655 L 1555 655 L 1555 680" class="flow-line-dashed" marker-end="url(#arrowDashed)" />
+  <path d="M 1680 600 L 1680 655 L 1555 655 L 1555 680" class="flow-line-dashed" marker-end="url(#arrowDashed)" />
+
+  <!-- ================= TOP LAYER: SERVER ENVIRONMENT BADGE ================= -->
+  <!-- Rendered last so it is never covered or clipped by background containers -->
+  <g transform="translate(1595, 840)">
+    <rect x="0" y="0" width="220" height="36" rx="6" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.4" filter="url(#softShadow)" />
+    <rect x="10" y="8" width="20" height="20" rx="4" fill="#0284c7" />
+    <circle cx="20" cy="18" r="4" fill="#ffffff" />
+    <text x="38" y="23" font-family="Segoe UI, sans-serif" font-weight="600" font-size="12" fill="#0284c7">Linux VPS (Docker Engine)</text>
+  </g>
 
 </svg>

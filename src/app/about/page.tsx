@@ -21,7 +21,7 @@ export default function AboutPage() {
               avatarSrc="/avatar.webp"
               name={PERSONAL_INFO.name}
               handle={PERSONAL_INFO.handle}
-              role="Data & Software Engineer"
+              role={PERSONAL_INFO.title}
               status={PERSONAL_INFO.status}
             />
           </div>
@@ -42,16 +42,16 @@ export default function AboutPage() {
 
               {/* Display H1 */}
               <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-display font-medium leading-[1.1] tracking-tight text-foreground">
-                Turning Data into Insight &amp; Ideas into{" "}
+                Building software that works.{" "}
                 <br className="hidden md:block" />
-                <span className="text-[var(--highlight)]">Scalable Digital Solutions</span>.
+                <span className="text-[var(--highlight)]">Making AI useful</span>.
               </h1>
             </div>
 
             <p className="text-base md:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto lg:mx-0 font-light">
-              Data Engineer &amp; Software Engineer dedicated to transforming complex data into strategic insight
-              and engineering ideas into high-performance digital products. Experienced in building Medallion lakehouse pipelines,
-              RESTful microservices, and AI-driven automation using Python, SQL, DuckDB, FastAPI, and PostgreSQL.
+              I’m interested in the engineering behind useful software: how APIs fit together,
+              how data is stored, and how AI becomes part of a working application—not just a demo.
+              My project work spans web and mobile applications, backend services, and AI-assisted workflows.
             </p>
 
             {/* Connect LinkedIn CTA */}
@@ -279,13 +279,13 @@ export default function AboutPage() {
               </div>
             </div>
             <h2 className="text-3xl md:text-6xl font-display font-medium leading-[1.1] text-foreground">
-              Engineering Data &amp; <br />
-              <span className="text-[var(--highlight)]">Scalable Systems</span>
+              Backend Engineering &amp; <br />
+              <span className="text-[var(--highlight)]">Applied AI</span>
             </h2>
             <p className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-xl">
-              I specialize in combining robust data lakehouse architectures and analytical intelligence
-              with high-performance software engineering. Every system is built for scalability,
-              fault-tolerance, and measurable business impact.
+              I focus on clear data models, input validation, testing, and human review
+              where automated decisions need oversight. I’m looking for software engineering
+              and AI engineering opportunities where I can contribute, learn, and build useful products.
             </p>
           </div>
 

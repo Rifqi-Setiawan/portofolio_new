@@ -12,7 +12,7 @@ function ScrollRevealAboutComponent() {
     exitStartRatio: 0.20,
   });
 
-  const fullText = `I'm ${PERSONAL_INFO.name}, dedicated to turning complex data into actionable insight and engineering ideas into scalable digital solutions.`;
+  const fullText = `I'm ${PERSONAL_INFO.name}. I build backend systems and connect AI capabilities with useful software.`;
   const words = useMemo(() => fullText.split(" "), [fullText]);
   const totalWords = words.length;
 
@@ -89,8 +89,8 @@ function ScrollRevealAboutComponent() {
             }}
           >
             Informatics student at Telkom University and QA Automation Intern at PT XLSMART.
-            Passionate about architecting end-to-end data pipelines, extracting actionable insights,
-            and building mission-critical backend systems.
+            Focused on API design, data modeling, testing, and AI-powered applications
+            that solve concrete problems.
           </p>
         </div>
       </div>

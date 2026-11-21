@@ -5,7 +5,7 @@ import { Footer } from "@/components/Footer";
 import { PERSONAL_INFO } from "@/data/portfolioData";
 
 export const metadata: Metadata = {
-  title: `${PERSONAL_INFO.name} | Data & Software Engineer`,
+  title: `${PERSONAL_INFO.name} | ${PERSONAL_INFO.title}`,
   description: PERSONAL_INFO.bio,
   icons: {
     icon: [
